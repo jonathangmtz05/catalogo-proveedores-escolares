@@ -41,6 +41,7 @@ catalogo-proveedores-escolares/
 ├── docs/
 │   ├── PLAN_TECNICO.md            # Decisiones y contrato técnico
 │   ├── PLAN_DE_PROGRAMACION.md    # Pasos detallados por fase
+│   ├── PLAN_MEJORA_PROFESIONAL.md # Hoja de ruta para elevar la calidad
 │   ├── DESPLIEGUE_OCI.md          # Guía de publicación en OCI
 │   └── api.http                   # Colección de peticiones de la API
 └── README.md
