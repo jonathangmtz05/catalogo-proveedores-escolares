@@ -42,6 +42,14 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route
+                path="/proveedores/:id/editar"
+                element={
+                  <ProtectedRoute>
+                    <ProveedorForm />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/proveedores/:id" element={<ProveedorDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/registro" element={<Register />} />

@@ -11,7 +11,7 @@ Matamoros.
 | 1 | Repositorio, backend base, conexión MongoDB, SPA y navegación | ✅ Implementada y verificada |
 | 2 | CRUD, filtros, listado y ficha de detalle | ✅ Implementada y verificada |
 | 3 | JWT, roles, login/registro y alta de proveedores | ✅ Implementada y verificada |
-| 4 | Seed, edición, documentación de API y despliegue OCI | ⏳ Pendiente |
+| 4 | Seed, edición, documentación de API y despliegue OCI | 🟡 Local completa; despliegue OCI pendiente |
 | 5 | README final, auditoría y ensayo de demo | ⏳ Pendiente |
 
 ## Estructura
@@ -40,7 +40,9 @@ catalogo-proveedores-escolares/
 │   └── package.json
 ├── docs/
 │   ├── PLAN_TECNICO.md            # Decisiones y contrato técnico
-│   └── PLAN_DE_PROGRAMACION.md    # Pasos detallados por fase
+│   ├── PLAN_DE_PROGRAMACION.md    # Pasos detallados por fase
+│   ├── DESPLIEGUE_OCI.md          # Guía de publicación en OCI
+│   └── api.http                   # Colección de peticiones de la API
 └── README.md
 ```
 
@@ -76,6 +78,26 @@ npm run dev
 La SPA queda en `http://localhost:5173`. El pie de página muestra el estado de la
 API y de MongoDB en tiempo real.
 
+### 3. Datos de demostración
+
+Con MongoDB encendido, ejecuta una vez (es idempotente, se puede repetir sin
+duplicar registros):
+
+```bash
+cd backend
+npm run seed
+```
+
+Crea 10 proveedores y dos cuentas de prueba:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| admin | `admin@lalaguna.mx` | `Admin12345` |
+| usuario | `usuario@lalaguna.mx` | `Usuario12345` |
+
+> Son credenciales de demostración. Cámbialas antes de publicar el proyecto
+> usando las variables `SEED_ADMIN_PASSWORD` y `SEED_USER_PASSWORD`.
+
 ## Variables de entorno
 
 ### Backend
@@ -88,6 +110,10 @@ API y de MongoDB en tiempo real.
 | `JWT_SECRET` | cadena aleatoria larga | Firma de tokens |
 | `JWT_EXPIRES_IN` | `1d` | Vigencia del token |
 | `CORS_ORIGIN` | `http://localhost:5173,http://127.0.0.1:5173` | Orígenes permitidos (separados por coma) |
+| `SEED_ADMIN_EMAIL` | `admin@lalaguna.mx` | Correo del admin creado por el seed (opcional) |
+| `SEED_ADMIN_PASSWORD` | `Admin12345` | Contraseña del admin del seed (opcional) |
+| `SEED_USER_EMAIL` | `usuario@lalaguna.mx` | Correo del usuario creado por el seed (opcional) |
+| `SEED_USER_PASSWORD` | `Usuario12345` | Contraseña del usuario del seed (opcional) |
 
 ### Frontend
 
@@ -112,7 +138,9 @@ API y de MongoDB en tiempo real.
 | PUT | `/api/proveedores/:id` | Bearer | Edición de proveedor |
 | DELETE | `/api/proveedores/:id` | Bearer + admin | Elimina un proveedor |
 
-La edición desde la interfaz y el seed de datos se completan en la Fase 4.
+La colección de ejemplo con todas las peticiones está en `docs/api.http`
+(compatible con la extensión REST Client de VS Code). La guía de publicación en
+Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 
 ## Equipo
 
@@ -127,7 +155,7 @@ La edición desde la interfaz y el seed de datos se completan en la Fase 4.
 
 - `npm run dev`: servidor con recarga automática (nodemon)
 - `npm start`: servidor en modo normal
-- `npm run seed`: datos iniciales (se implementa en la Fase 4)
+- `npm run seed`: crea 10 proveedores y 2 usuarios de demostración (idempotente)
 
 ### Frontend
 

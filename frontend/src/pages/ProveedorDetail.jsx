@@ -18,7 +18,7 @@ function inicialesDe(nombre = '') {
 export default function ProveedorDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
 
   const [proveedor, setProveedor] = useState(null);
   const [estado, setEstado] = useState('loading');
@@ -209,6 +209,11 @@ export default function ProveedorDetail() {
             <a href={`mailto:${emailContacto}`} className="btn btn--ghost btn--small">
               Enviar correo
             </a>
+            {user ? (
+              <Link to={`/proveedores/${id}/editar`} className="btn btn--ghost btn--small">
+                Editar
+              </Link>
+            ) : null}
             {isAdmin ? (
               <button
                 type="button"

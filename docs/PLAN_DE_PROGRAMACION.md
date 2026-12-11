@@ -472,14 +472,18 @@ Archivo: `backend/src/seed.js`
 
 **Prueba de cierre de Fase 4:**
 
-- [ ] Seed idempotente ejecutado dos veces sin duplicados.
-- [ ] Edición funcional desde la UI.
-- [ ] `docs/api.http` con todos los endpoints.
-- [ ] App accesible desde la IP pública.
-- [ ] `pm2 status` muestra la API `online`.
-- [ ] Nginx sirve React y redirige `/api`.
-- [ ] Reinicio del servidor mantiene MongoDB, PM2 y Nginx activos.
-- [ ] Commit: `feat(fase-4): seed, edicion, documentacion y despliegue OCI`.
+- [x] Seed idempotente ejecutado dos veces sin duplicados.
+- [x] Edición funcional desde la UI.
+- [x] `docs/api.http` con todos los endpoints.
+- [ ] App accesible desde la IP pública. _(pendiente: requiere instancia OCI)_
+- [ ] `pm2 status` muestra la API `online`. _(pendiente)_
+- [ ] Nginx sirve React y redirige `/api`. _(pendiente)_
+- [ ] Reinicio del servidor mantiene MongoDB, PM2 y Nginx activos. _(pendiente)_
+- [x] Commit: `feat(fase-4): seed, edicion, documentacion y despliegue OCI`.
+
+> La parte local de la Fase 4 está terminada y probada. El despliegue en OCI
+> queda pendiente de contar con la IP pública y la llave SSH; la guía completa
+> está en `docs/DESPLIEGUE_OCI.md`.
 
 ---
 

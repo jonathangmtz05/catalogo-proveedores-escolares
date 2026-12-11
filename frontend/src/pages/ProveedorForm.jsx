@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { GIROS, MUNICIPIOS } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
@@ -69,12 +69,40 @@ function FieldError({ message }) {
 
 export default function ProveedorForm() {
   const navigate = useNavigate();
+  const { id } = useParams();
   const { user } = useAuth();
+  const esEdicion = Boolean(id);
 
   const [datos, setDatos] = useState(CAMPOS_INICIALES);
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
+  const [cargando, setCargando] = useState(esEdicion);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    if (!esEdicion) return undefined;
+
+    let activo = true;
+
+    api
+      .get(`/proveedores/${id}`)
+      .then((respuesta) => {
+        if (!activo) return;
+        setDatos({ ...CAMPOS_INICIALES, ...respuesta.data });
+      })
+      .catch((err) => {
+        if (!activo) return;
+        setLoadError(err.message);
+      })
+      .finally(() => {
+        if (activo) setCargando(false);
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [id, esEdicion]);
 
   function actualizar(campo, valor) {
     setDatos((previo) => ({ ...previo, [campo]: valor }));
@@ -103,7 +131,10 @@ export default function ProveedorForm() {
         descripcion: datos.descripcion.trim(),
       };
 
-      const respuesta = await api.post('/proveedores', payload);
+      const respuesta = esEdicion
+        ? await api.put(`/proveedores/${id}`, payload)
+        : await api.post('/proveedores', payload);
+
       navigate(`/proveedores/${respuesta.data._id}`, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -117,20 +148,55 @@ export default function ProveedorForm() {
     }
   }
 
+  if (cargando) {
+    return (
+      <div className="page">
+        <div className="container container--narrow">
+          <Link to="/proveedores" className="back-link">
+            ← Volver al listado
+          </Link>
+          <div className="loading-state" role="status">
+            <span className="spinner" aria-hidden="true" />
+            <p>Cargando proveedor...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="page">
+        <div className="container container--narrow">
+          <Link to="/proveedores" className="back-link">
+            ← Volver al listado
+          </Link>
+          <div className="alert alert--error" role="alert">
+            <div>
+              <strong>No se pudo cargar el proveedor</strong>
+              <p>{loadError}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page">
       <div className="container container--narrow">
-        <Link to="/proveedores" className="back-link">
-          ← Volver al listado
+        <Link to={esEdicion ? `/proveedores/${id}` : '/proveedores'} className="back-link">
+          ← Volver {esEdicion ? 'a la ficha' : 'al listado'}
         </Link>
 
         <section className="card detail-card">
-          <p className="eyebrow">Alta de proveedor</p>
-          <h1>Registrar proveedor</h1>
+          <p className="eyebrow">{esEdicion ? 'Edicion de proveedor' : 'Alta de proveedor'}</p>
+          <h1>{esEdicion ? 'Editar proveedor' : 'Registrar proveedor'}</h1>
           <p className="muted">
-            Publica los datos de contacto de un proveedor escolar. Los campos marcados con * son
-            obligatorios.
-            {user ? ` Publicando como ${user.nombre}.` : ''}
+            {esEdicion
+              ? 'Actualiza los datos de contacto del proveedor. Los campos marcados con * son obligatorios.'
+              : 'Publica los datos de contacto de un proveedor escolar. Los campos marcados con * son obligatorios.'}
+            {user ? ` Sesion de ${user.nombre}.` : ''}
           </p>
 
           <form className="form-grid" onSubmit={handleSubmit} noValidate>
@@ -250,9 +316,13 @@ export default function ProveedorForm() {
 
             <div className="form-actions form-grid__full">
               <button type="submit" className="btn btn--primary" disabled={enviando}>
-                {enviando ? 'Guardando...' : 'Guardar proveedor'}
+                {enviando
+                  ? 'Guardando...'
+                  : esEdicion
+                    ? 'Guardar cambios'
+                    : 'Guardar proveedor'}
               </button>
-              <Link to="/proveedores" className="btn btn--ghost">
+              <Link to={esEdicion ? `/proveedores/${id}` : '/proveedores'} className="btn btn--ghost">
                 Cancelar
               </Link>
             </div>

@@ -1,0 +1,91 @@
+# Colección de peticiones de la API
+# Compatible con la extensión REST Client de VS Code y con el formato .http.
+# Antes de probar: inicia el backend con `npm run dev` en backend/.
+
+@baseUrl = http://localhost:4000/api
+@token = PEGAR_AQUI_EL_TOKEN_DEL_LOGIN
+
+### 1. Estado de la API y MongoDB
+GET {{baseUrl}}/health
+
+### 2. Registro de usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Usuario de Prueba",
+  "email": "usuario.prueba@correo.mx",
+  "password": "claveSegura123"
+}
+
+### 3. Login (copia el token de la respuesta en @token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@lalaguna.mx",
+  "password": "Admin12345"
+}
+
+### 4. Usuario autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 5. Listar proveedores
+GET {{baseUrl}}/proveedores
+
+### 6. Filtrar por municipio
+GET {{baseUrl}}/proveedores?municipio=Torreón
+
+### 7. Filtrar por giro
+GET {{baseUrl}}/proveedores?giro=Papelería
+
+### 8. Filtro combinado y búsqueda
+GET {{baseUrl}}/proveedores?municipio=Gómez Palacio&giro=Uniformes&q=norte
+
+### 9. Ficha de un proveedor
+# Reemplaza el ID por uno real del listado.
+GET {{baseUrl}}/proveedores/6b1c8641c5fac55ad6b5b5ae
+
+### 10. Crear proveedor (requiere token)
+POST {{baseUrl}}/proveedores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombreEmpresa": "Proveedor de Prueba",
+  "giro": "Papelería",
+  "municipio": "Torreón",
+  "nombreContacto": "Contacto de Prueba",
+  "telefono": "8710000000",
+  "emailContacto": "contacto@proveedorprueba.mx",
+  "direccion": "Calle de Prueba 123, Centro",
+  "descripcion": "Proveedor creado desde api.http."
+}
+
+### 11. Actualizar proveedor (requiere token)
+PUT {{baseUrl}}/proveedores/6b1c8641c5fac55ad6b5b5ae
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "descripcion": "Descripcion actualizada desde api.http."
+}
+
+### 12. Eliminar proveedor (requiere token de admin)
+DELETE {{baseUrl}}/proveedores/6b1c8641c5fac55ad6b5b5ae
+Authorization: Bearer {{token}}
+
+### 13. Caso de error: sin token
+POST {{baseUrl}}/proveedores
+Content-Type: application/json
+
+{
+  "nombreEmpresa": "Sin Token"
+}
+
+### 14. Caso de error: ID inexistente
+GET {{baseUrl}}/proveedores/000000000000000000000000
+
+### 15. Caso de error: municipio invalido
+GET {{baseUrl}}/proveedores?municipio=Narnia
