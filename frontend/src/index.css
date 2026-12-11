@@ -246,6 +246,31 @@ code {
   margin-left: 0.4rem;
 }
 
+.navbar__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 180px;
+  margin-left: 0.5rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #3b2a05;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -297,6 +322,16 @@ code {
 .btn--ghost:hover {
   border-color: #b9ccc2;
   background: #fbfcfa;
+}
+
+.btn--danger {
+  border-color: #f3c1bd;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.btn--danger:hover {
+  background: #fbd7d3;
 }
 
 .btn--accent {
@@ -686,6 +721,14 @@ code {
   margin-top: 1.6rem;
 }
 
+.detail-card__delete {
+  margin-left: auto;
+}
+
+.detail-card__alert {
+  margin-top: 1rem;
+}
+
 .check-list {
   display: grid;
   gap: 0.5rem;
@@ -898,6 +941,51 @@ code {
 
 .auth-card__switch a {
   font-weight: 700;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.auth-form .btn {
+  margin-top: 0.2rem;
+}
+
+.field__error {
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.field__hint {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #e2a29c;
+  background: #fef7f6;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
 }
 
 /* ---------- 404 ---------- */
@@ -1126,6 +1214,14 @@ code {
   }
 
   .filters__clear {
+    margin-left: 0;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card__delete {
     margin-left: 0;
   }
 }

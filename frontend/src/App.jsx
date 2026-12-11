@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import Home from './pages/Home.jsx';
 import ProveedoresList from './pages/ProveedoresList.jsx';
 import ProveedorDetail from './pages/ProveedorDetail.jsx';
@@ -23,23 +25,32 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="app-shell">
-        <Navbar />
-        <main className="app-main">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/proveedores" element={<ProveedoresList />} />
-            <Route path="/proveedores/nuevo" element={<ProveedorForm />} />
-            <Route path="/proveedores/:id" element={<ProveedorDetail />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/registro" element={<Register />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <div className="app-shell">
+          <Navbar />
+          <main className="app-main">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/proveedores" element={<ProveedoresList />} />
+              <Route
+                path="/proveedores/nuevo"
+                element={
+                  <ProtectedRoute>
+                    <ProveedorForm />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="/proveedores/:id" element={<ProveedorDetail />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/registro" element={<Register />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

@@ -97,6 +97,9 @@ export default function ProveedoresList() {
             Filtra por municipio y giro comercial para encontrar el proveedor que tu escuela
             necesita.
           </p>
+          <Link to="/proveedores/nuevo" className="btn btn--primary btn--small">
+            Agregar proveedor
+          </Link>
         </header>
 
         <section className="filters" aria-label="Filtros de busqueda">

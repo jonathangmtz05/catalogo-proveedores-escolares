@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { GIRO_ICONS } from '../constants.js';
+import { useAuth } from '../hooks/useAuth.js';
 import { api } from '../services/api.js';
 
 function inicialesDe(nombre = '') {
@@ -16,11 +17,15 @@ function inicialesDe(nombre = '') {
 
 export default function ProveedorDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { isAdmin } = useAuth();
 
   const [proveedor, setProveedor] = useState(null);
   const [estado, setEstado] = useState('loading');
   const [error, setError] = useState('');
   const [intento, setIntento] = useState(0);
+  const [eliminando, setEliminando] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,6 +53,25 @@ export default function ProveedorDetail() {
 
   function reintentar() {
     setIntento((valor) => valor + 1);
+  }
+
+  async function handleEliminar() {
+    const nombre = proveedor?.nombreEmpresa ?? 'este proveedor';
+
+    if (!window.confirm(`¿Eliminar a "${nombre}"? Esta accion no se puede deshacer.`)) {
+      return;
+    }
+
+    setEliminando(true);
+    setDeleteError('');
+
+    try {
+      await api.remove(`/proveedores/${id}`);
+      navigate('/proveedores', { replace: true });
+    } catch (err) {
+      setDeleteError(err.message);
+      setEliminando(false);
+    }
   }
 
   if (estado === 'loading') {
@@ -185,7 +209,23 @@ export default function ProveedorDetail() {
             <a href={`mailto:${emailContacto}`} className="btn btn--ghost btn--small">
               Enviar correo
             </a>
+            {isAdmin ? (
+              <button
+                type="button"
+                className="btn btn--danger btn--small detail-card__delete"
+                onClick={handleEliminar}
+                disabled={eliminando}
+              >
+                {eliminando ? 'Eliminando...' : 'Eliminar proveedor'}
+              </button>
+            ) : null}
           </div>
+
+          {deleteError ? (
+            <div className="alert alert--error detail-card__alert" role="alert">
+              <p>{deleteError}</p>
+            </div>
+          ) : null}
         </article>
       </div>
     </div>

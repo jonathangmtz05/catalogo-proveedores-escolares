@@ -9,8 +9,8 @@ Matamoros.
 | Fase | Alcance | Estado |
 | --- | --- | --- |
 | 1 | Repositorio, backend base, conexión MongoDB, SPA y navegación | ✅ Implementada y verificada |
-| 2 | CRUD, filtros, listado y ficha de detalle | ⏳ Pendiente |
-| 3 | JWT, roles, login/registro y alta de proveedores | ⏳ Pendiente |
+| 2 | CRUD, filtros, listado y ficha de detalle | ✅ Implementada y verificada |
+| 3 | JWT, roles, login/registro y alta de proveedores | ✅ Implementada y verificada |
 | 4 | Seed, edición, documentación de API y despliegue OCI | ⏳ Pendiente |
 | 5 | README final, auditoría y ensayo de demo | ⏳ Pendiente |
 
@@ -103,8 +103,16 @@ API y de MongoDB en tiempo real.
 | Método | Ruta | Autenticación | Descripción |
 | --- | --- | --- | --- |
 | GET | `/api/health` | No | Estado de la API y de MongoDB |
+| POST | `/api/auth/register` | No | Crea una cuenta y devuelve token JWT |
+| POST | `/api/auth/login` | No | Inicia sesión y devuelve token JWT |
+| GET | `/api/auth/me` | Bearer | Datos del usuario autenticado |
+| GET | `/api/proveedores` | No | Lista con filtros `municipio`, `giro` y `q` |
+| GET | `/api/proveedores/:id` | No | Ficha de un proveedor |
+| POST | `/api/proveedores` | Bearer | Alta de proveedor |
+| PUT | `/api/proveedores/:id` | Bearer | Edición de proveedor |
+| DELETE | `/api/proveedores/:id` | Bearer + admin | Elimina un proveedor |
 
-Los endpoints de autenticación y proveedores se agregan en las fases 2 y 3.
+La edición desde la interfaz y el seed de datos se completan en la Fase 4.
 
 ## Equipo
 

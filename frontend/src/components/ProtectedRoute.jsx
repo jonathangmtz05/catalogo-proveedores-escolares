@@ -1,15 +1,34 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
-/**
- * Proteccion visual de rutas. En la Fase 3 se complementara con un
- * AuthContext que valide la sesion y el rol del usuario.
- */
-export default function ProtectedRoute({ children }) {
-  const location = useLocation();
-  const token = localStorage.getItem('token');
+import { useAuth } from '../hooks/useAuth.js';
 
-  if (!token) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+/**
+ * Protege rutas que requieren sesion. Con `adminOnly`, ademas exige rol admin.
+ */
+export default function ProtectedRoute({ children, adminOnly = false }) {
+  const { user, cargando } = useAuth();
+  const location = useLocation();
+
+  if (cargando) {
+    return (
+      <div className="page">
+        <div className="container container--narrow">
+          <div className="loading-state" role="status">
+            <span className="spinner" aria-hidden="true" />
+            <p>Verificando sesion...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    const from = `${location.pathname}${location.search}`;
+    return <Navigate to="/login" replace state={{ from }} />;
+  }
+
+  if (adminOnly && user.rol !== 'admin') {
+    return <Navigate to="/" replace />;
   }
 
   return children ?? <Outlet />;

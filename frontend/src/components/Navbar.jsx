@@ -1,8 +1,18 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+
+import { useAuth } from '../hooks/useAuth.js';
 
 const navLinkClass = ({ isActive }) => (isActive ? 'nav-link nav-link--active' : 'nav-link');
 
 export default function Navbar() {
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/', { replace: true });
+  }
+
   return (
     <header className="navbar">
       <div className="container navbar__inner">
@@ -32,12 +42,30 @@ export default function Navbar() {
           <NavLink to="/proveedores" className={navLinkClass}>
             Proveedores
           </NavLink>
-          <NavLink to="/login" className={navLinkClass}>
-            Ingresar
-          </NavLink>
-          <NavLink to="/registro" className="btn btn--primary btn--small">
-            Crear cuenta
-          </NavLink>
+
+          {isAuthenticated ? (
+            <>
+              <NavLink to="/proveedores/nuevo" className="btn btn--primary btn--small">
+                Agregar
+              </NavLink>
+              <span className="navbar__user" title={user.email}>
+                {user.nombre}
+                {user.rol === 'admin' ? <span className="badge">admin</span> : null}
+              </span>
+              <button type="button" className="btn btn--ghost btn--small" onClick={handleLogout}>
+                Salir
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={navLinkClass}>
+                Ingresar
+              </NavLink>
+              <NavLink to="/registro" className="btn btn--primary btn--small">
+                Crear cuenta
+              </NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>
