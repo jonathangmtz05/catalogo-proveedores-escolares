@@ -1,7 +1,19 @@
 import { Router } from 'express';
 
+import {
+  actualizarProveedor,
+  crearProveedor,
+  eliminarProveedor,
+  obtenerProveedorPorId,
+  obtenerProveedores,
+} from '../controllers/proveedorController.js';
+
 const router = Router();
 
-// Fase 2: CRUD completo de proveedores y filtros por query string.
+router.get('/', obtenerProveedores);
+router.get('/:id', obtenerProveedorPorId);
+router.post('/', crearProveedor);
+router.put('/:id', actualizarProveedor);
+router.delete('/:id', eliminarProveedor);
 
 export default router;

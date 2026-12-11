@@ -20,7 +20,7 @@ export function errorHandler(err, req, res, next) {
 
   let statusCode = err.statusCode ?? err.status ?? 500;
   let message = err.message ?? 'Error interno del servidor';
-  let errors;
+  let errors = err.errors;
 
   if (err.name === 'ValidationError') {
     statusCode = 400;
