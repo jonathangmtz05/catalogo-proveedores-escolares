@@ -69,6 +69,16 @@ web_modules/
 .env
 .env.*
 !.env.example
+.env.local
+.env.*.local
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

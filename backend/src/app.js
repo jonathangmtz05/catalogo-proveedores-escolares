@@ -1,0 +1,39 @@
+import express from 'express';
+import cors from 'cors';
+import morgan from 'morgan';
+
+import { env } from './config/env.js';
+import { healthCheck } from './controllers/healthController.js';
+import authRoutes from './routes/authRoutes.js';
+import proveedorRoutes from './routes/proveedorRoutes.js';
+import { errorHandler, notFound } from './middleware/errorMiddleware.js';
+
+const app = express();
+
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Peticiones sin Origin (Postman, curl, health checks) siempre se permiten.
+      if (!origin || env.corsOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origen no permitido por CORS: ${origin}`));
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json({ limit: '10kb' }));
+app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
+
+app.get('/api/health', healthCheck);
+app.use('/api/auth', authRoutes);
+app.use('/api/proveedores', proveedorRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
