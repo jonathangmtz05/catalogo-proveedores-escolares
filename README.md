@@ -39,7 +39,8 @@ catalogo-proveedores-escolares/
 │   ├── .env.example
 │   └── package.json
 ├── docs/
-│   └── PLAN_TECNICO.md
+│   ├── PLAN_TECNICO.md            # Decisiones y contrato técnico
+│   └── PLAN_DE_PROGRAMACION.md    # Pasos detallados por fase
 └── README.md
 ```
 
