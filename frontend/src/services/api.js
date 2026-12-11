@@ -17,7 +17,7 @@ function getToken() {
   }
 }
 
-async function request(endpoint, { method = 'GET', body, headers = {}, auth = true } = {}) {
+async function request(endpoint, { method = 'GET', body, headers = {}, auth = true, signal } = {}) {
   const token = auth ? getToken() : null;
   const config = {
     method,
@@ -25,6 +25,7 @@ async function request(endpoint, { method = 'GET', body, headers = {}, auth = tr
       Accept: 'application/json',
       ...headers,
     },
+    signal,
   };
 
   if (body !== undefined) {
@@ -40,7 +41,8 @@ async function request(endpoint, { method = 'GET', body, headers = {}, auth = tr
 
   try {
     response = await fetch(`${API_URL}${endpoint}`, config);
-  } catch {
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
     throw new ApiError(
       'No se pudo conectar con el servidor. Verifica que la API este en linea.',
       0
@@ -66,10 +68,10 @@ async function request(endpoint, { method = 'GET', body, headers = {}, auth = tr
 export const api = {
   request,
   health: () => request('/health', { auth: false }),
-  get: (endpoint) => request(endpoint),
-  post: (endpoint, body) => request(endpoint, { method: 'POST', body }),
-  put: (endpoint, body) => request(endpoint, { method: 'PUT', body }),
-  remove: (endpoint) => request(endpoint, { method: 'DELETE' }),
+  get: (endpoint, options) => request(endpoint, options),
+  post: (endpoint, body, options = {}) => request(endpoint, { ...options, method: 'POST', body }),
+  put: (endpoint, body, options = {}) => request(endpoint, { ...options, method: 'PUT', body }),
+  remove: (endpoint, options = {}) => request(endpoint, { ...options, method: 'DELETE' }),
 };
 
 export { API_URL };
