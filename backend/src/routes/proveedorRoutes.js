@@ -7,13 +7,14 @@ import {
   obtenerProveedorPorId,
   obtenerProveedores,
 } from '../controllers/proveedorController.js';
+import { adminOnly, protect } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
 router.get('/', obtenerProveedores);
 router.get('/:id', obtenerProveedorPorId);
-router.post('/', crearProveedor);
-router.put('/:id', actualizarProveedor);
-router.delete('/:id', eliminarProveedor);
+router.post('/', protect, crearProveedor);
+router.put('/:id', protect, actualizarProveedor);
+router.delete('/:id', protect, adminOnly, eliminarProveedor);
 
 export default router;

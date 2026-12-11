@@ -1,7 +1,12 @@
 import { Router } from 'express';
 
+import { login, me, register } from '../controllers/authController.js';
+import { protect } from '../middleware/authMiddleware.js';
+
 const router = Router();
 
-// Fase 3: rutas POST /register y POST /login.
+router.post('/register', register);
+router.post('/login', login);
+router.get('/me', protect, me);
 
 export default router;
