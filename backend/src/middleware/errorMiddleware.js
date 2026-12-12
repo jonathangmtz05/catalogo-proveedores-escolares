@@ -34,8 +34,12 @@ export function errorHandler(err, req, res, next) {
     message = `Identificador inválido: ${err.value}`;
   } else if (err.code === 11000) {
     statusCode = 409;
-    message = 'Ya existe un registro con esos datos';
     errors = err.keyValue;
+    message = err.keyValue?.nombreEmpresa
+      ? 'Ya existe un proveedor con ese nombre en ese municipio'
+      : err.keyValue?.email
+        ? 'Ya existe una cuenta con ese correo'
+        : 'Ya existe un registro con esos datos';
   } else if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     message = 'Token inválido';

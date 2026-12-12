@@ -1,11 +1,14 @@
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
+import helmet from 'helmet';
 import morgan from 'morgan';
 
 import { env } from './config/env.js';
 import { healthCheck } from './controllers/healthController.js';
 import authRoutes from './routes/authRoutes.js';
 import proveedorRoutes from './routes/proveedorRoutes.js';
+import { apiLimiter, authLimiter } from './middleware/rateLimiters.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -13,6 +16,8 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
+app.use(helmet());
+app.use(compression());
 app.use(
   cors({
     origin(origin, callback) {
@@ -30,6 +35,9 @@ app.use(express.json({ limit: '10kb' }));
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 
 app.get('/api/health', healthCheck);
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
+app.use('/api', apiLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/proveedores', proveedorRoutes);
 

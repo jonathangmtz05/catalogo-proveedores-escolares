@@ -9,6 +9,13 @@ el versionado [SemVer](https://semver.org/lang/es/).
 
 ### Añadido
 
+- Buscador con retraso sincronizado a la URL, orden y paginación (`page`, `limit`, `sort`) en API e interfaz.
+- Propiedad de proveedores (`creadoPor`, `actualizadoPor`): solo el autor o un admin puede editar.
+- Vista y endpoint "Mis proveedores" (`/mis-proveedores`, `GET /api/proveedores/mios`).
+- Seguridad: `helmet`, `compression`, límite de intentos en login/registro y límite general de la API.
+- Índice único `nombreEmpresa + municipio` con mensaje 409 claro; contraseña con letra y número.
+- Lista blanca de campos al crear/editar (evita asignación masiva).
+
 - Etapa 0 del plan de mejora: `.editorconfig`, `.nvmrc`, Prettier, scripts raíz,
   `LICENSE`, `CONTRIBUTING.md` y este changelog.
 - Corrección de acentos y microcopy en la interfaz y en los mensajes de la API.

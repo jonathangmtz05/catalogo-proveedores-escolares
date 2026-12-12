@@ -1254,3 +1254,25 @@ code {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Paginación y búsqueda */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.pagination__info {
+  font-weight: 600;
+}
+
+.field--search {
+  flex: 2 1 240px;
+}
+
+.field--search input {
+  width: 100%;
+}

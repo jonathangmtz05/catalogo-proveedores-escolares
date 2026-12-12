@@ -150,15 +150,23 @@ async function sembrarUsuarios() {
 async function sembrarProveedores() {
   console.log('\nProveedores:');
 
+  const admin = await User.findOne({ rol: 'admin' });
+
   for (const datos of PROVEEDORES) {
     const existente = await Proveedor.findOne({ nombreEmpresa: datos.nombreEmpresa });
 
     if (existente) {
-      console.log(`  = Ya existe: ${datos.nombreEmpresa}`);
+      if (!existente.creadoPor && admin) {
+        existente.creadoPor = admin._id;
+        await existente.save();
+        console.log(`  ~ Autor asignado: ${datos.nombreEmpresa}`);
+      } else {
+        console.log(`  = Ya existe: ${datos.nombreEmpresa}`);
+      }
       continue;
     }
 
-    await Proveedor.create(datos);
+    await Proveedor.create({ ...datos, creadoPor: admin?._id, actualizadoPor: admin?._id });
     console.log(`  + Creado: ${datos.nombreEmpresa} (${datos.municipio})`);
   }
 }

@@ -50,6 +50,14 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route
+                path="/mis-proveedores"
+                element={
+                  <ProtectedRoute>
+                    <ProveedoresList soloMios />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/proveedores/:id" element={<ProveedorDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/registro" element={<Register />} />
