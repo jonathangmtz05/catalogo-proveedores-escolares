@@ -50,6 +50,9 @@ export default function Navbar() {
 
           {isAuthenticated ? (
             <>
+              <NavLink to="/mis-proveedores" className={navLinkClass}>
+                Mis proveedores
+              </NavLink>
               <NavLink to="/proveedores/nuevo" className="btn btn--primary btn--small">
                 Agregar
               </NavLink>

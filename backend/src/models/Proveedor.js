@@ -70,6 +70,16 @@ const ProveedorSchema = new mongoose.Schema(
       maxlength: [500, 'La descripción no puede exceder 500 caracteres'],
       default: '',
     },
+    creadoPor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    actualizadoPor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
   },
   {
     timestamps: true,
@@ -79,5 +89,12 @@ const ProveedorSchema = new mongoose.Schema(
 );
 
 ProveedorSchema.index({ municipio: 1, giro: 1 });
+ProveedorSchema.index({ creadoPor: 1 });
+ProveedorSchema.index({ createdAt: -1 });
+// Evita duplicados: misma empresa en el mismo municipio (sin distinguir mayúsculas).
+ProveedorSchema.index(
+  { nombreEmpresa: 1, municipio: 1 },
+  { unique: true, collation: { locale: 'es', strength: 2 } }
+);
 
 export default mongoose.model('Proveedor', ProveedorSchema);

@@ -48,6 +48,12 @@ export async function register(req, res) {
     ]);
   }
 
+  if (!/[A-Za-z]/.test(password) || !/\d/.test(password) || password.length > 72) {
+    throw errorHttp(400, 'La contraseña debe incluir al menos una letra y un número', [
+      { field: 'password', message: 'Usa 8 a 72 caracteres con al menos una letra y un número' },
+    ]);
+  }
+
   const existente = await User.exists({ email: emailNormalizado });
 
   if (existente) {

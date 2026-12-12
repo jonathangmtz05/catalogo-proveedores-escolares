@@ -140,10 +140,11 @@ Crea 10 proveedores y dos cuentas de prueba:
 | POST | `/api/auth/register` | No | Crea una cuenta y devuelve token JWT |
 | POST | `/api/auth/login` | No | Inicia sesión y devuelve token JWT |
 | GET | `/api/auth/me` | Bearer | Datos del usuario autenticado |
-| GET | `/api/proveedores` | No | Lista con filtros `municipio`, `giro` y `q` |
+| GET | `/api/proveedores` | No | Lista con `municipio`, `giro`, `q`, `sort` (`nombre`, `-nombre`, `recientes`, `antiguos`), `page` y `limit` (máx. 50) |
+| GET | `/api/proveedores/mios` | Bearer | Proveedores creados por el usuario autenticado (mismos parámetros) |
 | GET | `/api/proveedores/:id` | No | Ficha de un proveedor |
 | POST | `/api/proveedores` | Bearer | Alta de proveedor |
-| PUT | `/api/proveedores/:id` | Bearer | Edición de proveedor |
+| PUT | `/api/proveedores/:id` | Bearer (autor o admin) | Edición de proveedor |
 | DELETE | `/api/proveedores/:id` | Bearer + admin | Elimina un proveedor |
 
 La colección de ejemplo con todas las peticiones está en `docs/api.http`
@@ -177,6 +178,9 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 - `npm run lint`: análisis estático con Oxlint
 - `npm run format`: aplica Prettier a `src/`
 - `npm run format:check`: verifica el formato
+
+- `npm test`: pruebas automatizadas (Vitest + Supertest, usan la base `proveedores_test`)
+- `npm run test:coverage`: pruebas con reporte de cobertura
 
 ### Frontend
 

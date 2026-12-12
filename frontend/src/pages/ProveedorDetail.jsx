@@ -144,7 +144,14 @@ export default function ProveedorDetail() {
     emailContacto,
     direccion,
     descripcion,
+    creadoPor,
+    updatedAt,
   } = proveedor;
+
+  const puedeEditar = Boolean(user) && (isAdmin || (creadoPor && creadoPor === user._id));
+  const actualizado = updatedAt
+    ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(new Date(updatedAt))
+    : '';
 
   return (
     <div className="page">
@@ -202,6 +209,8 @@ export default function ProveedorDetail() {
             </div>
           </dl>
 
+          {actualizado ? <p className="muted">Última actualización: {actualizado}</p> : null}
+
           <div className="detail-card__actions">
             <a href={`tel:${telefono}`} className="btn btn--primary btn--small">
               Llamar
@@ -209,7 +218,7 @@ export default function ProveedorDetail() {
             <a href={`mailto:${emailContacto}`} className="btn btn--ghost btn--small">
               Enviar correo
             </a>
-            {user ? (
+            {puedeEditar ? (
               <Link to={`/proveedores/${id}/editar`} className="btn btn--ghost btn--small">
                 Editar
               </Link>
