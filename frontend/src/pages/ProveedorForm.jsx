@@ -41,23 +41,23 @@ function validarCampos(datos) {
   }
 
   if (!datos.telefono.trim()) {
-    errores.telefono = 'El telefono es obligatorio';
+    errores.telefono = 'El teléfono es obligatorio';
   } else if (!TELEFONO_REGEX.test(datos.telefono.trim())) {
-    errores.telefono = 'El telefono debe tener exactamente 10 digitos';
+    errores.telefono = 'El teléfono debe tener exactamente 10 dígitos';
   }
 
   if (!datos.emailContacto.trim()) {
     errores.emailContacto = 'El correo es obligatorio';
   } else if (!EMAIL_REGEX.test(datos.emailContacto.trim())) {
-    errores.emailContacto = 'Escribe un correo valido';
+    errores.emailContacto = 'Escribe un correo válido';
   }
 
   if (!datos.direccion.trim()) {
-    errores.direccion = 'La direccion es obligatoria';
+    errores.direccion = 'La dirección es obligatoria';
   }
 
   if (datos.descripcion.trim().length > 500) {
-    errores.descripcion = 'La descripcion no puede exceder 500 caracteres';
+    errores.descripcion = 'La descripción no puede exceder 500 caracteres';
   }
 
   return errores;
@@ -190,13 +190,13 @@ export default function ProveedorForm() {
         </Link>
 
         <section className="card detail-card">
-          <p className="eyebrow">{esEdicion ? 'Edicion de proveedor' : 'Alta de proveedor'}</p>
+          <p className="eyebrow">{esEdicion ? 'Edición de proveedor' : 'Alta de proveedor'}</p>
           <h1>{esEdicion ? 'Editar proveedor' : 'Registrar proveedor'}</h1>
           <p className="muted">
             {esEdicion
               ? 'Actualiza los datos de contacto del proveedor. Los campos marcados con * son obligatorios.'
               : 'Publica los datos de contacto de un proveedor escolar. Los campos marcados con * son obligatorios.'}
-            {user ? ` Sesion de ${user.nombre}.` : ''}
+            {user ? ` Sesión de ${user.nombre}.` : ''}
           </p>
 
           <form className="form-grid" onSubmit={handleSubmit} noValidate>
@@ -212,7 +212,7 @@ export default function ProveedorForm() {
                 type="text"
                 value={datos.nombreEmpresa}
                 onChange={(event) => actualizar('nombreEmpresa', event.target.value)}
-                placeholder="Papeleria La Laguna"
+                placeholder="Papelería La Laguna"
                 aria-invalid={Boolean(fieldErrors.nombreEmpresa)}
               />
               <FieldError message={fieldErrors.nombreEmpresa} />
@@ -265,7 +265,7 @@ export default function ProveedorForm() {
             </label>
 
             <label className="field">
-              <span>Telefono *</span>
+              <span>Teléfono *</span>
               <input
                 type="tel"
                 inputMode="numeric"
@@ -290,39 +290,40 @@ export default function ProveedorForm() {
             </label>
 
             <label className="field form-grid__full">
-              <span>Direccion *</span>
+              <span>Dirección *</span>
               <input
                 type="text"
                 value={datos.direccion}
                 onChange={(event) => actualizar('direccion', event.target.value)}
-                placeholder="Av. Juarez 123, Centro"
+                placeholder="Av. Juárez 123, Centro"
                 aria-invalid={Boolean(fieldErrors.direccion)}
               />
               <FieldError message={fieldErrors.direccion} />
             </label>
 
             <label className="field form-grid__full">
-              <span>Descripcion</span>
+              <span>Descripción</span>
               <textarea
                 rows="4"
                 value={datos.descripcion}
                 onChange={(event) => actualizar('descripcion', event.target.value)}
-                placeholder="Productos, servicios, facturacion y tiempos de entrega."
+                placeholder="Productos, servicios, facturación y tiempos de entrega."
                 aria-invalid={Boolean(fieldErrors.descripcion)}
               />
-              <small className="field__hint">{datos.descripcion.trim().length}/500 caracteres</small>
+              <small className="field__hint">
+                {datos.descripcion.trim().length}/500 caracteres
+              </small>
               <FieldError message={fieldErrors.descripcion} />
             </label>
 
             <div className="form-actions form-grid__full">
               <button type="submit" className="btn btn--primary" disabled={enviando}>
-                {enviando
-                  ? 'Guardando...'
-                  : esEdicion
-                    ? 'Guardar cambios'
-                    : 'Guardar proveedor'}
+                {enviando ? 'Guardando...' : esEdicion ? 'Guardar cambios' : 'Guardar proveedor'}
               </button>
-              <Link to={esEdicion ? `/proveedores/${id}` : '/proveedores'} className="btn btn--ghost">
+              <Link
+                to={esEdicion ? `/proveedores/${id}` : '/proveedores'}
+                className="btn btn--ghost"
+              >
                 Cancelar
               </Link>
             </div>

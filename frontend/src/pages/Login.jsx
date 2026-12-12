@@ -27,11 +27,11 @@ export default function Login() {
     if (!email.trim()) {
       errores.email = 'El correo es obligatorio';
     } else if (!EMAIL_REGEX.test(email.trim())) {
-      errores.email = 'Escribe un correo valido';
+      errores.email = 'Escribe un correo válido';
     }
 
     if (!password) {
-      errores.password = 'La contrasena es obligatoria';
+      errores.password = 'La contraseña es obligatoria';
     }
 
     return errores;
@@ -68,9 +68,9 @@ export default function Login() {
       <div className="container container--auth">
         <section className="card auth-card">
           <p className="eyebrow">Acceso</p>
-          <h1>Iniciar sesion</h1>
+          <h1>Iniciar sesión</h1>
           <p className="muted">
-            Entra para dar de alta proveedores del catalogo de la Comarca Lagunera.
+            Entra para dar de alta proveedores del catálogo de la Comarca Lagunera.
           </p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -81,7 +81,7 @@ export default function Login() {
             ) : null}
 
             <label className="field">
-              <span>Correo electronico</span>
+              <span>Correo electrónico</span>
               <input
                 type="email"
                 autoComplete="email"
@@ -90,11 +90,13 @@ export default function Login() {
                 placeholder="usuario@correo.com"
                 aria-invalid={Boolean(fieldErrors.email)}
               />
-              {fieldErrors.email ? <small className="field__error">{fieldErrors.email}</small> : null}
+              {fieldErrors.email ? (
+                <small className="field__error">{fieldErrors.email}</small>
+              ) : null}
             </label>
 
             <label className="field">
-              <span>Contrasena</span>
+              <span>Contraseña</span>
               <input
                 type="password"
                 autoComplete="current-password"
@@ -114,7 +116,7 @@ export default function Login() {
           </form>
 
           <p className="auth-card__switch">
-            ¿Aun no tienes cuenta? <Link to="/registro">Crear cuenta</Link>
+            ¿Aún no tienes cuenta? <Link to="/registro">Crear cuenta</Link>
           </p>
         </section>
       </div>

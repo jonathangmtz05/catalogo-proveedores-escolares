@@ -44,12 +44,19 @@ catalogo-proveedores-escolares/
 │   ├── PLAN_MEJORA_PROFESIONAL.md # Hoja de ruta para elevar la calidad
 │   ├── DESPLIEGUE_OCI.md          # Guía de publicación en OCI
 │   └── api.http                   # Colección de peticiones de la API
+├── .editorconfig                  # Reglas comunes de editor
+├── .nvmrc                         # Versión recomendada de Node
+├── .prettierrc.json               # Formato compartido
+├── CONTRIBUTING.md                # Ramas, commits y calidad
+├── CHANGELOG.md                   # Historial de cambios
+├── LICENSE                        # MIT
+├── package.json                   # Atajos para ambos proyectos
 └── README.md
 ```
 
 ## Requisitos
 
-- Node.js 20 LTS o superior
+- Node.js 22 LTS o superior (ver `.nvmrc`; los `package.json` exigen `>=22.12`)
 - MongoDB Community Server escuchando en `127.0.0.1:27017`
 - Git
 
@@ -152,11 +159,24 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 
 ## Scripts
 
+### Raíz del repositorio
+
+- `npm run dev:api`: inicia el backend con recarga automática
+- `npm run dev:web`: inicia el frontend con Vite
+- `npm run seed`: crea los datos de demostración
+- `npm run lint`: ejecuta Oxlint en backend y frontend
+- `npm run format`: aplica Prettier en ambos proyectos
+- `npm run format:check`: verifica el formato sin modificar archivos
+- `npm run build`: compila el frontend para producción
+
 ### Backend
 
 - `npm run dev`: servidor con recarga automática (nodemon)
 - `npm start`: servidor en modo normal
 - `npm run seed`: crea 10 proveedores y 2 usuarios de demostración (idempotente)
+- `npm run lint`: análisis estático con Oxlint
+- `npm run format`: aplica Prettier a `src/`
+- `npm run format:check`: verifica el formato
 
 ### Frontend
 
@@ -164,3 +184,8 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 - `npm run build`: compilación de producción en `dist/`
 - `npm run preview`: previsualización del build
 - `npm run lint`: análisis estático con Oxlint
+- `npm run format`: aplica Prettier a `src/`
+- `npm run format:check`: verifica el formato
+
+Las convenciones de ramas, commits y calidad están en
+[`CONTRIBUTING.md`](./CONTRIBUTING.md).

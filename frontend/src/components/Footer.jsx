@@ -5,8 +5,8 @@ import { api } from '../services/api.js';
 const ESTADOS = {
   loading: { tone: 'loading', label: 'Verificando API...' },
   ok: { tone: 'ok', label: 'API y MongoDB conectados' },
-  degraded: { tone: 'warn', label: 'API activa, MongoDB sin conexion' },
-  offline: { tone: 'error', label: 'API fuera de linea' },
+  degraded: { tone: 'warn', label: 'API activa, MongoDB sin conexión' },
+  offline: { tone: 'error', label: 'API fuera de línea' },
 };
 
 export default function Footer() {

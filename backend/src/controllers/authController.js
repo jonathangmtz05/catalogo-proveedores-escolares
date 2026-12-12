@@ -43,8 +43,8 @@ export async function register(req, res) {
   }
 
   if (typeof password !== 'string' || password.length < 8) {
-    throw errorHttp(400, 'La contrasena debe tener al menos 8 caracteres', [
-      { field: 'password', message: 'La contrasena debe tener al menos 8 caracteres' },
+    throw errorHttp(400, 'La contraseña debe tener al menos 8 caracteres', [
+      { field: 'password', message: 'La contraseña debe tener al menos 8 caracteres' },
     ]);
   }
 
@@ -52,7 +52,7 @@ export async function register(req, res) {
 
   if (existente) {
     throw errorHttp(409, 'Ya existe una cuenta con ese correo', [
-      { field: 'email', message: 'Ese correo ya esta registrado' },
+      { field: 'email', message: 'Ese correo ya está registrado' },
     ]);
   }
 
@@ -81,15 +81,15 @@ export async function login(req, res) {
   const emailNormalizado = normalizarEmail(email);
 
   if (!emailNormalizado || typeof password !== 'string' || password.length === 0) {
-    throw errorHttp(400, 'Debes enviar correo y contrasena', [
+    throw errorHttp(400, 'Debes enviar correo y contraseña', [
       { field: 'email', message: 'El correo es obligatorio' },
-      { field: 'password', message: 'La contrasena es obligatoria' },
+      { field: 'password', message: 'La contraseña es obligatoria' },
     ]);
   }
 
   const user = await User.findOne({ email: emailNormalizado }).select('+password');
 
-  const credencialesInvalidas = errorHttp(401, 'Credenciales invalidas');
+  const credencialesInvalidas = errorHttp(401, 'Credenciales inválidas');
 
   if (!user) {
     throw credencialesInvalidas;

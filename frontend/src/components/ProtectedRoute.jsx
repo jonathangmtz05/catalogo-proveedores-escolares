@@ -3,7 +3,7 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 
 /**
- * Protege rutas que requieren sesion. Con `adminOnly`, ademas exige rol admin.
+ * Protege rutas que requieren sesión. Con `adminOnly`, además exige rol admin.
  */
 export default function ProtectedRoute({ children, adminOnly = false }) {
   const { user, cargando } = useAuth();
@@ -15,7 +15,7 @@ export default function ProtectedRoute({ children, adminOnly = false }) {
         <div className="container container--narrow">
           <div className="loading-state" role="status">
             <span className="spinner" aria-hidden="true" />
-            <p>Verificando sesion...</p>
+            <p>Verificando sesión...</p>
           </div>
         </div>
       </div>

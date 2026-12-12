@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
     setCargando(false);
   }, []);
 
-  // Reconstruye y valida la sesion guardada al abrir la aplicacion.
+  // Reconstruye y valida la sesión guardada al abrir la aplicación.
   useEffect(() => {
     if (!inicial.token) {
       return undefined;
@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
       })
       .catch((error) => {
         if (!activo) return;
-        // Solo cerramos la sesion si el servidor rechaza el token.
+        // Solo cerramos la sesión si el servidor rechaza el token.
         if (error.status === 401) {
           limpiarSesion();
           setToken(null);
@@ -81,11 +81,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const iniciarSesion = useCallback(async (email, password) => {
-    const respuesta = await api.post(
-      '/auth/login',
-      { email, password },
-      { auth: false }
-    );
+    const respuesta = await api.post('/auth/login', { email, password }, { auth: false });
     guardarSesion(respuesta.data.token, respuesta.data.user);
     setToken(respuesta.data.token);
     setUser(respuesta.data.user);

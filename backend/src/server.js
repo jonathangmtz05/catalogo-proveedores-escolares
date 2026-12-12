@@ -10,7 +10,7 @@ const server = app.listen(env.port, () => {
 connectDB().catch((error) => {
   console.error('[db] No se pudo conectar a MongoDB:', error.message);
   console.error(
-    '[db] La API sigue activa, pero /api/health respondera 503 hasta que MongoDB este disponible.'
+    '[db] La API sigue activa, pero /api/health responderá 503 hasta que MongoDB esté disponible.'
   );
 });
 
@@ -31,10 +31,10 @@ async function shutdown(signal) {
   server.close(async () => {
     try {
       await disconnectDB();
-      console.log('[api] Conexion cerrada correctamente');
+      console.log('[api] Conexión cerrada correctamente');
       process.exit(0);
     } catch (error) {
-      console.error('[api] Error al cerrar la conexion:', error.message);
+      console.error('[api] Error al cerrar la conexión:', error.message);
       process.exit(1);
     }
   });
@@ -48,6 +48,6 @@ process.on('unhandledRejection', (reason) => {
 });
 
 process.on('uncaughtException', (error) => {
-  console.error('[api] Excepcion no capturada:', error);
+  console.error('[api] Excepción no capturada:', error);
   shutdown('uncaughtException');
 });

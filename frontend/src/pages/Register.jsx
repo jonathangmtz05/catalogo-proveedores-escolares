@@ -32,13 +32,13 @@ export default function Register() {
     if (!email.trim()) {
       errores.email = 'El correo es obligatorio';
     } else if (!EMAIL_REGEX.test(email.trim())) {
-      errores.email = 'Escribe un correo valido';
+      errores.email = 'Escribe un correo válido';
     }
 
     if (!password) {
-      errores.password = 'La contrasena es obligatoria';
+      errores.password = 'La contraseña es obligatoria';
     } else if (password.length < 8) {
-      errores.password = 'La contrasena debe tener al menos 8 caracteres';
+      errores.password = 'La contraseña debe tener al menos 8 caracteres';
     }
 
     return errores;
@@ -76,9 +76,7 @@ export default function Register() {
         <section className="card auth-card">
           <p className="eyebrow">Nueva cuenta</p>
           <h1>Registro de usuario</h1>
-          <p className="muted">
-            Crea tu cuenta para publicar proveedores escolares de la region.
-          </p>
+          <p className="muted">Crea tu cuenta para publicar proveedores escolares de la región.</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {error ? (
@@ -97,11 +95,13 @@ export default function Register() {
                 placeholder="Nombre y apellidos"
                 aria-invalid={Boolean(fieldErrors.nombre)}
               />
-              {fieldErrors.nombre ? <small className="field__error">{fieldErrors.nombre}</small> : null}
+              {fieldErrors.nombre ? (
+                <small className="field__error">{fieldErrors.nombre}</small>
+              ) : null}
             </label>
 
             <label className="field">
-              <span>Correo electronico</span>
+              <span>Correo electrónico</span>
               <input
                 type="email"
                 autoComplete="email"
@@ -110,17 +110,19 @@ export default function Register() {
                 placeholder="usuario@correo.com"
                 aria-invalid={Boolean(fieldErrors.email)}
               />
-              {fieldErrors.email ? <small className="field__error">{fieldErrors.email}</small> : null}
+              {fieldErrors.email ? (
+                <small className="field__error">{fieldErrors.email}</small>
+              ) : null}
             </label>
 
             <label className="field">
-              <span>Contrasena</span>
+              <span>Contraseña</span>
               <input
                 type="password"
                 autoComplete="new-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="Minimo 8 caracteres"
+                placeholder="Mínimo 8 caracteres"
                 aria-invalid={Boolean(fieldErrors.password)}
               />
               {fieldErrors.password ? (
@@ -134,7 +136,7 @@ export default function Register() {
           </form>
 
           <p className="auth-card__switch">
-            ¿Ya tienes cuenta? <Link to="/login">Iniciar sesion</Link>
+            ¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link>
           </p>
         </section>
       </div>

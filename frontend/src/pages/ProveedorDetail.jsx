@@ -58,7 +58,7 @@ export default function ProveedorDetail() {
   async function handleEliminar() {
     const nombre = proveedor?.nombreEmpresa ?? 'este proveedor';
 
-    if (!window.confirm(`¿Eliminar a "${nombre}"? Esta accion no se puede deshacer.`)) {
+    if (!window.confirm(`¿Eliminar a "${nombre}"? Esta acción no se puede deshacer.`)) {
       return;
     }
 
@@ -102,7 +102,7 @@ export default function ProveedorDetail() {
               🔍
             </span>
             <h1>Proveedor no encontrado</h1>
-            <p>El proveedor que buscas no existe o fue eliminado del catalogo.</p>
+            <p>El proveedor que buscas no existe o fue eliminado del catálogo.</p>
             <Link to="/proveedores" className="btn btn--primary btn--small">
               Ver todos los proveedores
             </Link>
@@ -174,7 +174,7 @@ export default function ProveedorDetail() {
             <p className="detail-card__descripcion">{descripcion}</p>
           ) : (
             <p className="detail-card__descripcion muted">
-              Este proveedor aun no registro una descripcion de sus productos o servicios.
+              Este proveedor aún no registró una descripción de sus productos o servicios.
             </p>
           )}
 
@@ -185,7 +185,7 @@ export default function ProveedorDetail() {
               <dd>{nombreContacto}</dd>
             </div>
             <div>
-              <dt>Telefono</dt>
+              <dt>Teléfono</dt>
               <dd>
                 <a href={`tel:${telefono}`}>{telefono}</a>
               </dd>
@@ -197,7 +197,7 @@ export default function ProveedorDetail() {
               </dd>
             </div>
             <div>
-              <dt>Direccion</dt>
+              <dt>Dirección</dt>
               <dd>{direccion}</dd>
             </div>
           </dl>

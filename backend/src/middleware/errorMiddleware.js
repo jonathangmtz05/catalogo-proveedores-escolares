@@ -11,7 +11,7 @@ export function notFound(req, res) {
 
 /**
  * Middleware central de errores. Normaliza los errores de Mongoose, JWT y CORS
- * a un contrato JSON unico: { success, message, errors?, stack? }.
+ * a un contrato JSON único: { success, message, errors?, stack? }.
  */
 export function errorHandler(err, req, res, next) {
   if (res.headersSent) {
@@ -24,24 +24,24 @@ export function errorHandler(err, req, res, next) {
 
   if (err.name === 'ValidationError') {
     statusCode = 400;
-    message = 'Los datos enviados no son validos';
+    message = 'Los datos enviados no son válidos';
     errors = Object.values(err.errors).map((error) => ({
       field: error.path,
       message: error.message,
     }));
   } else if (err.name === 'CastError') {
     statusCode = 400;
-    message = `Identificador invalido: ${err.value}`;
+    message = `Identificador inválido: ${err.value}`;
   } else if (err.code === 11000) {
     statusCode = 409;
     message = 'Ya existe un registro con esos datos';
     errors = err.keyValue;
   } else if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
-    message = 'Token invalido';
+    message = 'Token inválido';
   } else if (err.name === 'TokenExpiredError') {
     statusCode = 401;
-    message = 'El token expiro, inicia sesion de nuevo';
+    message = 'El token expiró, inicia sesión de nuevo';
   } else if (message.startsWith('Origen no permitido por CORS')) {
     statusCode = 403;
   }

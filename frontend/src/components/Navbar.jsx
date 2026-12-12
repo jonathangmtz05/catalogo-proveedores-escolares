@@ -16,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <Link to="/" className="brand" aria-label="Catalogo de Proveedores Escolares">
+        <Link to="/" className="brand" aria-label="Catálogo de Proveedores Escolares">
           <span className="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
               <path
@@ -26,7 +26,12 @@ export default function Navbar() {
                 strokeLinejoin="round"
               />
               <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M8 7h8M8 10.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path
+                d="M8 7h8M8 10.5h5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
             </svg>
           </span>
           <span className="brand__text">
@@ -35,7 +40,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="navbar__nav" aria-label="Navegacion principal">
+        <nav className="navbar__nav" aria-label="Navegación principal">
           <NavLink to="/" end className={navLinkClass}>
             Inicio
           </NavLink>

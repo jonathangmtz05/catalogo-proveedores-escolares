@@ -13,8 +13,7 @@ export default function Home() {
             </h1>
             <p className="hero__lead">
               Encuentra, compara y contacta proveedores de papelería, uniformes, mobiliario,
-              tecnología y servicios para tu escuela en Torreón, Gómez Palacio, Lerdo y
-              Matamoros.
+              tecnología y servicios para tu escuela en Torreón, Gómez Palacio, Lerdo y Matamoros.
             </p>
 
             <div className="hero__actions">
@@ -42,8 +41,8 @@ export default function Home() {
             </dl>
           </div>
 
-          <aside className="hero__panel" aria-label="Como funciona el catalogo">
-            <h2>¿Como funciona?</h2>
+          <aside className="hero__panel" aria-label="Cómo funciona el catálogo">
+            <h2>¿Cómo funciona?</h2>
             <ol className="steps">
               <li>
                 <span>1</span>
@@ -56,7 +55,7 @@ export default function Home() {
                 <span>2</span>
                 <div>
                   <strong>Revisa la ficha del proveedor</strong>
-                  <p>Consulta telefono, correo, direccion y descripcion.</p>
+                  <p>Consulta teléfono, correo, dirección y descripción.</p>
                 </div>
               </li>
               <li>
@@ -108,7 +107,7 @@ export default function Home() {
             <h2>Proveedores de toda la Laguna</h2>
             <p className="muted">
               Reunimos opciones de los cuatro municipios para que cada escuela encuentre al
-              proveedor adecuado, sin importar donde este.
+              proveedor adecuado, sin importar dónde esté.
             </p>
           </div>
           <ul className="chips">
@@ -128,9 +127,9 @@ export default function Home() {
           <div className="cta-panel">
             <div>
               <p className="eyebrow eyebrow--light">¿Tienes un negocio escolar?</p>
-              <h2>Publica tu proveeduria en el catalogo</h2>
+              <h2>Publica tu proveeduría en el catálogo</h2>
               <p>
-                Crea una cuenta y registra tu empresa para que las escuelas de la region puedan
+                Crea una cuenta y registra tu empresa para que las escuelas de la región puedan
                 encontrarte y contactarte.
               </p>
             </div>

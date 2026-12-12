@@ -181,7 +181,7 @@ async function main() {
   for (const usuario of USUARIOS) {
     console.log(`  ${usuario.rol.padEnd(8)} ${usuario.email} / ${usuario.password}`);
   }
-  console.log('\nCambia estas contrasenas antes de publicar el proyecto.\n');
+  console.log('\nCambia estas contraseñas antes de publicar el proyecto.\n');
 }
 
 main()

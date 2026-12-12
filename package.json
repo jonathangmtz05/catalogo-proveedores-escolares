@@ -1,0 +1,19 @@
+{
+  "name": "catalogo-proveedores-escolares",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo de Proveedores Escolares de la Comarca Lagunera (MERN)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "format": "npm --prefix backend run format && npm --prefix frontend run format",
+    "format:check": "npm --prefix backend run format:check && npm --prefix frontend run format:check",
+    "build": "npm --prefix frontend run build"
+  }
+}

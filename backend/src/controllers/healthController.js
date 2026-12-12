@@ -4,7 +4,7 @@ const ESTADOS_CONEXION = ['disconnected', 'connected', 'connecting', 'disconnect
 
 /**
  * GET /api/health
- * Verifica que la API este viva y reporta el estado de MongoDB.
+ * Verifica que la API esté viva y reporta el estado de MongoDB.
  */
 export function healthCheck(req, res) {
   const readyState = mongoose.connection.readyState;

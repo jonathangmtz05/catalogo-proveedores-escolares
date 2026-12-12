@@ -83,10 +83,18 @@ Mongoose. Cualquier cambio se hace en ambos lugares.
 - [x] Cliente HTTP centralizado
 - [x] MongoDB local instalado y health check en `200`
 - [x] `npm run dev` verificado en ambos proyectos
-- [ ] Commit y push de la Fase 1
+- [x] Commit y push de la Fase 1
 
-## Siguiente fase
+## Estado actual y siguiente paso
 
-Implementar `models/Proveedor.js`, los cinco controladores, los filtros por
-`municipio`, `giro` y `q`, y conectar el listado y la ficha del frontend. Antes
-de iniciar la Fase 2 hay que confirmar que `/api/health` responda `200`.
+Las fases 1 a 4 están implementadas y verificadas; solo queda pendiente el
+despliegue en OCI. La ruta para elevar el proyecto a nivel profesional se
+detalla en [`PLAN_MEJORA_PROFESIONAL.md`](./PLAN_MEJORA_PROFESIONAL.md), que
+incluye etapas, esfuerzos, criterios de aceptación y backlog priorizado.
+
+Antes de iniciar una etapa nueva:
+
+1. Confirmar que `/api/health` responda `200`.
+2. Ejecutar `npm run lint` y `npm run build` en la raíz.
+3. Revisar el checklist de la etapa correspondiente en el plan de mejora.
+

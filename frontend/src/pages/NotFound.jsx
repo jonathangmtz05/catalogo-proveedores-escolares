@@ -6,10 +6,10 @@ export default function NotFound() {
       <div className="container container--narrow">
         <section className="not-found">
           <p className="not-found__code">404</p>
-          <h1>No encontramos esta pagina</h1>
+          <h1>No encontramos esta página</h1>
           <p className="muted">
-            La ruta que buscas no existe o fue movida. Regresa al directorio para seguir
-            explorando proveedores escolares.
+            La ruta que buscas no existe o fue movida. Regresa al directorio para seguir explorando
+            proveedores escolares.
           </p>
           <div className="not-found__actions">
             <Link to="/" className="btn btn--primary">

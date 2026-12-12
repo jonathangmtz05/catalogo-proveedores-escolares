@@ -100,18 +100,18 @@ romper lo que ya funciona.
 
 **Meta:** que todo el equipo (y cualquier revisor) trabaje con las mismas reglas.
 
-- [ ] Crear `.editorconfig` (UTF-8, LF, indentación de 2 espacios).
-- [ ] Crear `.nvmrc` con `22` y agregar `engines.node` en ambos `package.json`.
-- [ ] Instalar Oxlint y Prettier también en `backend/`; scripts `lint`,
+- [x] Crear `.editorconfig` (UTF-8, LF, indentación de 2 espacios).
+- [x] Crear `.nvmrc` con `22` y agregar `engines.node` en ambos `package.json`.
+- [x] Instalar Oxlint y Prettier también en `backend/`; scripts `lint`,
       `format` y `format:check` en ambos proyectos.
-- [ ] Agregar `package.json` raíz con atajos:
-      `dev:api`, `dev:web`, `lint`, `test`, `build`.
-- [ ] Agregar `LICENSE` (MIT) y `CHANGELOG.md` con formato Keep a Changelog.
-- [ ] Crear `CONTRIBUTING.md` con convención de ramas y commits.
-- [ ] Revisar acentos y microcopy en toda la interfaz:
+- [x] Agregar `package.json` raíz con atajos:
+      `dev:api`, `dev:web`, `lint`, `format`, `build`.
+- [x] Agregar `LICENSE` (MIT) y `CHANGELOG.md` con formato Keep a Changelog.
+- [x] Crear `CONTRIBUTING.md` con convención de ramas y commits.
+- [x] Revisar acentos y microcopy en toda la interfaz:
       “sesión”, “teléfono”, “catálogo”, “dirección”, “descripción”, “cómo”,
       “está”, “más”, “aquí”.
-- [ ] Actualizar `PLAN_TECNICO.md`: quitar el “Siguiente fase” obsoleto y
+- [x] Actualizar `PLAN_TECNICO.md`: quitar el “Siguiente fase” obsoleto y
       enlazar este documento.
 
 **Archivos:** `.editorconfig`, `.nvmrc`, `package.json`, `CONTRIBUTING.md`,
@@ -537,13 +537,13 @@ Una tarea se considera terminada solo si cumple:
 
 ### Etapa 0 — Higiene
 
-- [ ] `.editorconfig`
-- [ ] `.nvmrc` y `engines`
-- [ ] Lint y formato en backend
-- [ ] Scripts raíz
-- [ ] `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`
-- [ ] Acentos corregidos
-- [ ] `PLAN_TECNICO.md` actualizado
+- [x] `.editorconfig`
+- [x] `.nvmrc` y `engines`
+- [x] Lint y formato en backend
+- [x] Scripts raíz
+- [x] `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`
+- [x] Acentos corregidos
+- [x] `PLAN_TECNICO.md` actualizado
 
 ### Etapa 1 — Producto
 

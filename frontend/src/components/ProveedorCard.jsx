@@ -31,13 +31,13 @@ export default function ProveedorCard({ proveedor }) {
         <p className="proveedor-card__descripcion">{descripcion}</p>
       ) : (
         <p className="proveedor-card__descripcion muted">
-          Contacta al proveedor para conocer su catalogo y tiempos de entrega.
+          Contacta al proveedor para conocer su catálogo y tiempos de entrega.
         </p>
       )}
 
       <dl className="proveedor-card__datos">
         <div>
-          <dt>Telefono</dt>
+          <dt>Teléfono</dt>
           <dd>{telefono}</dd>
         </div>
         <div>

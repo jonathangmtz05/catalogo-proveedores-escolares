@@ -102,7 +102,7 @@ export default function ProveedoresList() {
           </Link>
         </header>
 
-        <section className="filters" aria-label="Filtros de busqueda">
+        <section className="filters" aria-label="Filtros de búsqueda">
           <SelectFilter
             label="Municipio"
             value={municipio}
@@ -170,10 +170,14 @@ export default function ProveedoresList() {
                 <p>
                   {hasFilters
                     ? 'Prueba con otro municipio o giro comercial, o limpia los filtros para ver todo el directorio.'
-                    : 'Todavia no hay proveedores registrados en el catalogo.'}
+                    : 'Todavía no hay proveedores registrados en el catálogo.'}
                 </p>
                 {hasFilters ? (
-                  <button type="button" className="btn btn--primary btn--small" onClick={limpiarFiltros}>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--small"
+                    onClick={limpiarFiltros}
+                  >
                     Ver todos los proveedores
                   </button>
                 ) : (

@@ -42,7 +42,7 @@ export async function protect(req, res, next) {
 
 /**
  * Restringe el acceso a usuarios con rol `admin`.
- * Debe ejecutarse despues de `protect`.
+ * Debe ejecutarse después de `protect`.
  */
 export function adminOnly(req, res, next) {
   if (req.user?.rol !== 'admin') {

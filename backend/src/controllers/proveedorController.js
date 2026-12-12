@@ -23,27 +23,27 @@ export async function obtenerProveedores(req, res) {
 
   if (municipio) {
     if (typeof municipio !== 'string' || !MUNICIPIOS.includes(municipio)) {
-      throw errorHttp(400, `Municipio invalido. Valores permitidos: ${MUNICIPIOS.join(', ')}`);
+      throw errorHttp(400, `Municipio inválido. Valores permitidos: ${MUNICIPIOS.join(', ')}`);
     }
     filtro.municipio = municipio;
   }
 
   if (giro) {
     if (typeof giro !== 'string' || !GIROS.includes(giro)) {
-      throw errorHttp(400, `Giro invalido. Valores permitidos: ${GIROS.join(', ')}`);
+      throw errorHttp(400, `Giro inválido. Valores permitidos: ${GIROS.join(', ')}`);
     }
     filtro.giro = giro;
   }
 
   if (q !== undefined) {
     if (typeof q !== 'string') {
-      throw errorHttp(400, 'El parametro q debe ser un texto');
+      throw errorHttp(400, 'El parámetro q debe ser un texto');
     }
 
     const texto = q.trim();
 
     if (texto.length > MAX_LONGITUD_BUSQUEDA) {
-      throw errorHttp(400, `La busqueda no puede exceder ${MAX_LONGITUD_BUSQUEDA} caracteres`);
+      throw errorHttp(400, `La búsqueda no puede exceder ${MAX_LONGITUD_BUSQUEDA} caracteres`);
     }
 
     if (texto) {

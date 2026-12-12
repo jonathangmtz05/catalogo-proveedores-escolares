@@ -20,12 +20,12 @@ const UserSchema = new mongoose.Schema(
       unique: true,
       trim: true,
       lowercase: true,
-      match: [EMAIL_REGEX, 'El correo no tiene un formato valido'],
+      match: [EMAIL_REGEX, 'El correo no tiene un formato válido'],
     },
     password: {
       type: String,
-      required: [true, 'La contrasena es obligatoria'],
-      minlength: [8, 'La contrasena debe tener al menos 8 caracteres'],
+      required: [true, 'La contraseña es obligatoria'],
+      minlength: [8, 'La contraseña debe tener al menos 8 caracteres'],
       select: false,
     },
     rol: {
@@ -45,7 +45,7 @@ const UserSchema = new mongoose.Schema(
 );
 
 /**
- * Compara una contrasena en texto plano con el hash almacenado.
+ * Compara una contraseña en texto plano con el hash almacenado.
  * Requiere que el documento se haya consultado con `.select('+password')`.
  */
 UserSchema.methods.compararPassword = function compararPassword(candidata) {
@@ -53,7 +53,7 @@ UserSchema.methods.compararPassword = function compararPassword(candidata) {
 };
 
 /**
- * Devuelve una representacion segura del usuario, sin el hash de la contrasena.
+ * Devuelve una representación segura del usuario, sin el hash de la contraseña.
  */
 UserSchema.methods.toPublico = function toPublico() {
   return {

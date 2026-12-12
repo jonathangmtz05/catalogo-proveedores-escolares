@@ -44,7 +44,7 @@ async function request(endpoint, { method = 'GET', body, headers = {}, auth = tr
   } catch (error) {
     if (error.name === 'AbortError') throw error;
     throw new ApiError(
-      'No se pudo conectar con el servidor. Verifica que la API este en linea.',
+      'No se pudo conectar con el servidor. Verifica que la API esté en línea.',
       0
     );
   }
@@ -56,7 +56,7 @@ async function request(endpoint, { method = 'GET', body, headers = {}, auth = tr
 
   if (!response.ok) {
     throw new ApiError(
-      payload?.message ?? `La solicitud fallo con el codigo ${response.status}`,
+      payload?.message ?? `La solicitud falló con el código ${response.status}`,
       response.status,
       payload?.errors
     );
