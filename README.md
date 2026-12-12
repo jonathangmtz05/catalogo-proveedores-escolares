@@ -179,6 +179,9 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 - `npm run format`: aplica Prettier a `src/`
 - `npm run format:check`: verifica el formato
 
+- `npm test`: pruebas automatizadas (Vitest + Supertest, usan la base `proveedores_test`)
+- `npm run test:coverage`: pruebas con reporte de cobertura
+
 ### Frontend
 
 - `npm run dev`: servidor de desarrollo Vite

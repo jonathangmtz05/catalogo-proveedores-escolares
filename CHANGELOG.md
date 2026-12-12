@@ -9,6 +9,7 @@ el versionado [SemVer](https://semver.org/lang/es/).
 
 ### Añadido
 
+- 65 pruebas automatizadas del backend (Vitest + Supertest) y flujo de CI en GitHub Actions.
 - Buscador con retraso sincronizado a la URL, orden y paginación (`page`, `limit`, `sort`) en API e interfaz.
 - Propiedad de proveedores (`creadoPor`, `actualizadoPor`): solo el autor o un admin puede editar.
 - Vista y endpoint "Mis proveedores" (`/mis-proveedores`, `GET /api/proveedores/mios`).

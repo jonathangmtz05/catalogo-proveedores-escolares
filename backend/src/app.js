@@ -32,7 +32,9 @@ app.use(
 );
 
 app.use(express.json({ limit: '10kb' }));
-app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
+if (env.nodeEnv !== 'test') {
+  app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
+}
 
 app.get('/api/health', healthCheck);
 app.use('/api/auth/login', authLimiter);

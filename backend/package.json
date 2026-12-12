@@ -12,10 +12,13 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed": "node src/seed.js",
-    "lint": "oxlint src",
+    "lint": "oxlint src tests",
     "lint:fix": "oxlint src --fix",
     "format": "prettier --write \"src/**/*.js\"",
-    "format:check": "prettier --check \"src/**/*.js\""
+    "format:check": "prettier --check \"src/**/*.js\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [
     "mern",
@@ -38,8 +41,11 @@
     "morgan": "^1.12.1"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
     "nodemon": "^3.1.14",
     "oxlint": "^1.97.0",
-    "prettier": "^3.10.2"
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   }
 }
