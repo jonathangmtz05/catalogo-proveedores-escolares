@@ -13,6 +13,8 @@ Matamoros.
 | 3 | JWT, roles, login/registro y alta de proveedores | ✅ Implementada y verificada |
 | 4 | Seed, edición, documentación de API y despliegue OCI | 🟡 Local completa; despliegue OCI pendiente |
 | 5 | README final, auditoría y ensayo de demo | ⏳ Pendiente |
+| Mejora 0 | Higiene: formato, scripts raíz, licencia y acentos | ✅ Completada |
+| Mejora 1 | Producto: búsqueda, paginación, orden, autoría, toasts y skeletons | ✅ Completada (perfil y panel admin opcionales pendientes) |
 
 ## Estructura
 

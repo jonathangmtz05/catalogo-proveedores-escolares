@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import ProveedorCard from '../components/ProveedorCard.jsx';
+import { CardsSkeleton } from '../components/Skeletons.jsx';
 import { GIROS, MUNICIPIOS } from '../constants.js';
 import { api } from '../services/api.js';
 
@@ -217,9 +218,9 @@ export default function ProveedoresList({ soloMios = false }) {
         </section>
 
         {estado === 'loading' ? (
-          <div className="loading-state" role="status">
-            <span className="spinner" aria-hidden="true" />
-            <p>Buscando proveedores...</p>
+          <div className="loading-skeletons" role="status">
+            <span className="visually-hidden">Buscando proveedores...</span>
+            <CardsSkeleton />
           </div>
         ) : null}
 

@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
+import { DetailSkeleton } from '../components/Skeletons.jsx';
 import { GIRO_ICONS } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { useToast } from '../hooks/useToast.js';
 import { api } from '../services/api.js';
 
 function inicialesDe(nombre = '') {
@@ -19,11 +22,13 @@ export default function ProveedorDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, isAdmin } = useAuth();
+  const toast = useToast();
 
   const [proveedor, setProveedor] = useState(null);
   const [estado, setEstado] = useState('loading');
   const [error, setError] = useState('');
   const [intento, setIntento] = useState(0);
+  const [confirmando, setConfirmando] = useState(false);
   const [eliminando, setEliminando] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
@@ -55,22 +60,23 @@ export default function ProveedorDetail() {
     setIntento((valor) => valor + 1);
   }
 
-  async function handleEliminar() {
-    const nombre = proveedor?.nombreEmpresa ?? 'este proveedor';
+  const cerrarConfirmacion = useCallback(() => {
+    setConfirmando(false);
+  }, []);
 
-    if (!window.confirm(`¿Eliminar a "${nombre}"? Esta acción no se puede deshacer.`)) {
-      return;
-    }
-
+  async function confirmarEliminar() {
     setEliminando(true);
     setDeleteError('');
 
     try {
       await api.remove(`/proveedores/${id}`);
+      toast.success('Proveedor eliminado correctamente');
       navigate('/proveedores', { replace: true });
     } catch (err) {
       setDeleteError(err.message);
+      toast.error(err.message);
       setEliminando(false);
+      setConfirmando(false);
     }
   }
 
@@ -81,9 +87,9 @@ export default function ProveedorDetail() {
           <Link to="/proveedores" className="back-link">
             ← Volver al listado
           </Link>
-          <div className="loading-state" role="status">
-            <span className="spinner" aria-hidden="true" />
-            <p>Cargando ficha del proveedor...</p>
+          <div className="loading-skeletons" role="status">
+            <span className="visually-hidden">Cargando ficha del proveedor...</span>
+            <DetailSkeleton />
           </div>
         </div>
       </div>
@@ -227,7 +233,7 @@ export default function ProveedorDetail() {
               <button
                 type="button"
                 className="btn btn--danger btn--small detail-card__delete"
-                onClick={handleEliminar}
+                onClick={() => setConfirmando(true)}
                 disabled={eliminando}
               >
                 {eliminando ? 'Eliminando...' : 'Eliminar proveedor'}
@@ -242,6 +248,17 @@ export default function ProveedorDetail() {
           ) : null}
         </article>
       </div>
+
+      <ConfirmDialog
+        open={confirmando}
+        title="Eliminar proveedor"
+        description={`¿Eliminar a "${nombreEmpresa}"? Esta acción no se puede deshacer.`}
+        confirmLabel="Sí, eliminar"
+        danger
+        busy={eliminando}
+        onConfirm={confirmarEliminar}
+        onCancel={cerrarConfirmacion}
+      />
     </div>
   );
 }

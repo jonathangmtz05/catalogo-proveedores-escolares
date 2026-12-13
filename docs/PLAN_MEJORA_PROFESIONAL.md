@@ -131,37 +131,37 @@ demo de 10 registros.
 
 #### 1.1 Buscador visible
 
-- [ ] Agregar campo de búsqueda en `ProveedoresList.jsx`.
-- [ ] Sincronizar `q` con la URL (`?q=...`).
-- [ ] Debounce de 300–400 ms para no disparar una petición por tecla.
-- [ ] Botón “Limpiar” que borre búsqueda y filtros.
-- [ ] Mostrar el término activo en el resumen de resultados.
+- [x] Agregar campo de búsqueda en `ProveedoresList.jsx`.
+- [x] Sincronizar `q` con la URL (`?q=...`).
+- [x] Debounce de 300–400 ms para no disparar una petición por tecla.
+- [x] Botón “Limpiar” que borre búsqueda y filtros.
+- [x] Mostrar el término activo en el resumen de resultados.
 
 #### 1.2 Paginación y orden
 
-- [ ] Backend: aceptar `page` (mínimo 1) y `limit` (1–50, default 12).
-- [ ] Backend: devolver `data`, `total`, `page`, `pages` y `limit`.
-- [ ] Backend: aceptar `sort=nombre|-nombre|recientes|antiguos`.
-- [ ] Frontend: controles “Anterior / Siguiente” y “Página X de Y”.
-- [ ] Conservar filtros, búsqueda y orden al cambiar de página.
-- [ ] Volver a la página 1 cuando cambie un filtro.
+- [x] Backend: aceptar `page` (mínimo 1) y `limit` (1–50, default 12).
+- [x] Backend: devolver `data`, `total`, `page`, `pages` y `limit`.
+- [x] Backend: aceptar `sort=nombre|-nombre|recientes|antiguos`.
+- [x] Frontend: controles “Anterior / Siguiente” y “Página X de Y”.
+- [x] Conservar filtros, búsqueda y orden al cambiar de página.
+- [x] Volver a la página 1 cuando cambie un filtro.
 
 #### 1.3 Propiedad de los proveedores
 
-- [ ] Agregar `creadoPor` (ref `User`) y `actualizadoPor` al modelo.
-- [ ] En `POST`, guardar `req.user._id` como autor.
-- [ ] En `PUT`, permitir solo al dueño o a un admin.
-- [ ] En el frontend, mostrar “Editar” solo al dueño o admin.
-- [ ] Crear vista “Mis proveedores” (`/mis-proveedores`) para usuarios
+- [x] Agregar `creadoPor` (ref `User`) y `actualizadoPor` al modelo.
+- [x] En `POST`, guardar `req.user._id` como autor.
+- [x] En `PUT`, permitir solo al dueño o a un admin.
+- [x] En el frontend, mostrar “Editar” solo al dueño o admin.
+- [x] Crear vista “Mis proveedores” (`/mis-proveedores`) para usuarios
       autenticados.
-- [ ] Mostrar “Última actualización” en la ficha.
+- [x] Mostrar “Última actualización” en la ficha.
 
 #### 1.4 Duplicados y feedback
 
-- [ ] Índice único `{ nombreEmpresa, municipio }` con mensaje claro `409`.
-- [ ] Reemplazar `window.confirm` por un modal accesible.
-- [ ] Agregar sistema de toasts para éxito y error.
-- [ ] Mostrar skeletons de tarjetas y ficha en lugar de solo un spinner.
+- [x] Índice único `{ nombreEmpresa, municipio }` con mensaje claro `409`.
+- [x] Reemplazar `window.confirm` por un modal accesible.
+- [x] Agregar sistema de toasts para éxito y error.
+- [x] Mostrar skeletons de tarjetas y ficha en lugar de solo un spinner.
 
 #### 1.5 Perfil y administración (opcional dentro de esta etapa)
 
@@ -547,14 +547,14 @@ Una tarea se considera terminada solo si cumple:
 
 ### Etapa 1 — Producto
 
-- [ ] Buscador `q`
-- [ ] Paginación
-- [ ] Orden
-- [ ] `creadoPor` y permisos de edición
-- [ ] “Mis proveedores”
-- [ ] Duplicados controlados
-- [ ] Toasts y modal
-- [ ] Skeletons
+- [x] Buscador `q`
+- [x] Paginación
+- [x] Orden
+- [x] `creadoPor` y permisos de edición
+- [x] "Mis proveedores"
+- [x] Duplicados controlados
+- [x] Toasts y modal
+- [x] Skeletons
 - [ ] Perfil (opcional)
 - [ ] Panel admin (opcional)
 

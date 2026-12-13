@@ -5,6 +5,7 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { ToastProvider } from './context/ToastContext.jsx';
 import Home from './pages/Home.jsx';
 import ProveedoresList from './pages/ProveedoresList.jsx';
 import ProveedorDetail from './pages/ProveedorDetail.jsx';
@@ -26,47 +27,49 @@ function ScrollToTop() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <div className="app-shell">
-          <Navbar />
-          <main className="app-main">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/proveedores" element={<ProveedoresList />} />
-              <Route
-                path="/proveedores/nuevo"
-                element={
-                  <ProtectedRoute>
-                    <ProveedorForm />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/proveedores/:id/editar"
-                element={
-                  <ProtectedRoute>
-                    <ProveedorForm />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/mis-proveedores"
-                element={
-                  <ProtectedRoute>
-                    <ProveedoresList soloMios />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="/proveedores/:id" element={<ProveedorDetail />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/registro" element={<Register />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
+      <ToastProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <div className="app-shell">
+            <Navbar />
+            <main className="app-main">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/proveedores" element={<ProveedoresList />} />
+                <Route
+                  path="/proveedores/nuevo"
+                  element={
+                    <ProtectedRoute>
+                      <ProveedorForm />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/proveedores/:id/editar"
+                  element={
+                    <ProtectedRoute>
+                      <ProveedorForm />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/mis-proveedores"
+                  element={
+                    <ProtectedRoute>
+                      <ProveedoresList soloMios />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="/proveedores/:id" element={<ProveedorDetail />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<Register />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </BrowserRouter>
+      </ToastProvider>
     </AuthProvider>
   );
 }

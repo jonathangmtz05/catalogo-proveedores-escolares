@@ -31,6 +31,10 @@ Content-Type: application/json
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{token}}
 
+### 4.1 Mis proveedores (requiere token)
+GET {{baseUrl}}/proveedores/mios?page=1&limit=12
+Authorization: Bearer {{token}}
+
 ### 5. Listar proveedores
 GET {{baseUrl}}/proveedores
 
@@ -63,7 +67,24 @@ Authorization: Bearer {{token}}
   "descripcion": "Proveedor creado desde api.http."
 }
 
+### 10.1 Caso de error: nombre duplicado en el mismo municipio
+# El índice único { nombreEmpresa, municipio } responde 409.
+POST {{baseUrl}}/proveedores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombreEmpresa": "Proveedor de Prueba",
+  "giro": "Papelería",
+  "municipio": "Torreón",
+  "nombreContacto": "Contacto de Prueba",
+  "telefono": "8710000000",
+  "emailContacto": "otro@proveedorprueba.mx",
+  "direccion": "Calle de Prueba 456, Centro"
+}
+
 ### 11. Actualizar proveedor (requiere token)
+# Solo el autor del registro o un admin pueden editar; si no, responde 403.
 PUT {{baseUrl}}/proveedores/6b1c8641c5fac55ad6b5b5ae
 Content-Type: application/json
 Authorization: Bearer {{token}}

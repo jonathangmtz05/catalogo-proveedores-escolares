@@ -16,6 +16,8 @@ el versionado [SemVer](https://semver.org/lang/es/).
 - Seguridad: `helmet`, `compression`, límite de intentos en login/registro y límite general de la API.
 - Índice único `nombreEmpresa + municipio` con mensaje 409 claro; contraseña con letra y número.
 - Lista blanca de campos al crear/editar (evita asignación masiva).
+- Feedback de interfaz: toasts de éxito/error, modal accesible para eliminar y
+  skeletons de carga en listado, ficha y formulario.
 
 - Etapa 0 del plan de mejora: `.editorconfig`, `.nvmrc`, Prettier, scripts raíz,
   `LICENSE`, `CONTRIBUTING.md` y este changelog.

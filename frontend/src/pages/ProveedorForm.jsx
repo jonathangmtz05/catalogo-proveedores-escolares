@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
+import { DetailSkeleton } from '../components/Skeletons.jsx';
 import { GIROS, MUNICIPIOS } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { useToast } from '../hooks/useToast.js';
 import { api } from '../services/api.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -71,6 +73,7 @@ export default function ProveedorForm() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { user } = useAuth();
+  const toast = useToast();
   const esEdicion = Boolean(id);
 
   const [datos, setDatos] = useState(CAMPOS_INICIALES);
@@ -135,9 +138,13 @@ export default function ProveedorForm() {
         ? await api.put(`/proveedores/${id}`, payload)
         : await api.post('/proveedores', payload);
 
+      toast.success(
+        esEdicion ? 'Cambios guardados correctamente' : 'Proveedor registrado correctamente'
+      );
       navigate(`/proveedores/${respuesta.data._id}`, { replace: true });
     } catch (err) {
       setError(err.message);
+      toast.error(err.message);
       if (Array.isArray(err.details)) {
         setFieldErrors(
           Object.fromEntries(err.details.map((detalle) => [detalle.field, detalle.message]))
@@ -155,9 +162,9 @@ export default function ProveedorForm() {
           <Link to="/proveedores" className="back-link">
             ← Volver al listado
           </Link>
-          <div className="loading-state" role="status">
-            <span className="spinner" aria-hidden="true" />
-            <p>Cargando proveedor...</p>
+          <div className="loading-skeletons" role="status">
+            <span className="visually-hidden">Cargando proveedor...</span>
+            <DetailSkeleton />
           </div>
         </div>
       </div>
