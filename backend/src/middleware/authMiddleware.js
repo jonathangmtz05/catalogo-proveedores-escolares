@@ -26,11 +26,18 @@ export async function protect(req, res, next) {
       throw errorHttp(401, 'No autorizado: token requerido');
     }
 
-    const decoded = jwt.verify(token, env.jwtSecret);
+    const decoded = jwt.verify(token, env.jwtSecret, {
+      issuer: env.jwtIssuer,
+      audience: env.jwtAudience,
+    });
     const user = await User.findById(decoded.id);
 
     if (!user) {
       throw errorHttp(401, 'El usuario del token ya no existe');
+    }
+
+    if (user.passwordCambiadaDespuesDe(decoded.iat)) {
+      throw errorHttp(401, 'La contraseña cambió. Inicia sesión de nuevo.');
     }
 
     req.user = user;

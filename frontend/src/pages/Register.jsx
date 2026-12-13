@@ -12,6 +12,7 @@ export default function Register() {
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmarPassword, setConfirmarPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
@@ -39,6 +40,16 @@ export default function Register() {
       errores.password = 'La contraseña es obligatoria';
     } else if (password.length < 8) {
       errores.password = 'La contraseña debe tener al menos 8 caracteres';
+    } else if (password.length > 72) {
+      errores.password = 'La contraseña no puede exceder 72 caracteres';
+    } else if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      errores.password = 'La contraseña debe incluir al menos una letra y un número';
+    }
+
+    if (!confirmarPassword) {
+      errores.confirmarPassword = 'Confirma la contraseña';
+    } else if (confirmarPassword !== password) {
+      errores.confirmarPassword = 'Las contraseñas no coinciden';
     }
 
     return errores;
@@ -122,11 +133,26 @@ export default function Register() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="Mínimo 8 caracteres"
+                placeholder="Mínimo 8 caracteres, con letra y número"
                 aria-invalid={Boolean(fieldErrors.password)}
               />
               {fieldErrors.password ? (
                 <small className="field__error">{fieldErrors.password}</small>
+              ) : null}
+            </label>
+
+            <label className="field">
+              <span>Confirmar contraseña</span>
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={confirmarPassword}
+                onChange={(event) => setConfirmarPassword(event.target.value)}
+                placeholder="Repite la contraseña"
+                aria-invalid={Boolean(fieldErrors.confirmarPassword)}
+              />
+              {fieldErrors.confirmarPassword ? (
+                <small className="field__error">{fieldErrors.confirmarPassword}</small>
               ) : null}
             </label>
 

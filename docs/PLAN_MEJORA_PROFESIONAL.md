@@ -188,24 +188,24 @@ admin sí; los duplicados devuelven un mensaje entendible.
 
 **Meta:** que la API no dependa de que el cliente se porte bien.
 
-- [ ] `helmet()` con CSP razonable para una SPA.
-- [ ] `express-rate-limit`:
+- [x] `helmet()` con CSP razonable para una SPA.
+- [x] `express-rate-limit`:
       - `/api/auth/login` y `/api/auth/register`: 10 intentos / 15 min.
       - API general: 300 solicitudes / 15 min.
-- [ ] `compression()` para respuestas JSON.
-- [ ] Validación con Zod:
+- [x] `compression()` para respuestas JSON.
+- [x] Validación con Zod:
       - `registerSchema`, `loginSchema`, `proveedorSchema`,
-        `proveedorUpdateSchema`, `filtrosSchema`.
+        `proveedorUpdateSchema`, `filtrosSchema` (`backend/src/validation/schemas.js`).
       - Mapear `ZodError` al contrato `{ success: false, message, errors }`.
-- [ ] Contraseña: 8–72 caracteres, al menos una letra y un número.
-- [ ] Confirmación de contraseña en el registro del frontend.
-- [ ] JWT con `issuer` y `audience`; validar ambos al verificar.
-- [ ] Invalidar sesiones al cambiar contraseña (`passwordChangedAt`).
-- [ ] Rechazar claves peligrosas (`$`, `.`) en el body.
-- [ ] `seed`: negarse a correr con `NODE_ENV=production` salvo
+- [x] Contraseña: 8–72 caracteres, al menos una letra y un número.
+- [x] Confirmación de contraseña en el registro del frontend.
+- [x] JWT con `issuer` y `audience`; validar ambos al verificar.
+- [x] Invalidar sesiones al cambiar contraseña (`passwordChangedAt`).
+- [x] Rechazar claves peligrosas (`$`, `.`) en el body.
+- [x] `seed`: negarse a correr con `NODE_ENV=production` salvo
       `SEED_ALLOW_PROD=true`; exigir contraseñas personalizadas.
-- [ ] `npm audit` sin vulnerabilidades altas; Dependabot activado.
-- [ ] Documentar el riesgo de guardar el token en `localStorage` y la
+- [x] `npm audit` sin vulnerabilidades altas; Dependabot activado.
+- [x] Documentar el riesgo de guardar el token en `localStorage` y la
       alternativa con cookies `httpOnly` (nivel avanzado).
 
 **Criterio de aceptación:** pruebas de login masivo devuelven `429`; un body con
@@ -560,15 +560,15 @@ Una tarea se considera terminada solo si cumple:
 
 ### Etapa 2 — Seguridad
 
-- [ ] Helmet
-- [ ] Rate limit
-- [ ] Compresión
-- [ ] Zod
-- [ ] Política de contraseña
-- [ ] JWT con issuer/audience
-- [ ] Invalidación por cambio de contraseña
-- [ ] Seed protegido en producción
-- [ ] `npm audit` limpio
+- [x] Helmet
+- [x] Rate limit
+- [x] Compresión
+- [x] Zod
+- [x] Política de contraseña
+- [x] JWT con issuer/audience
+- [x] Invalidación por cambio de contraseña
+- [x] Seed protegido en producción
+- [x] `npm audit` limpio
 
 ### Etapa 3 — Calidad
 

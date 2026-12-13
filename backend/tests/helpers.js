@@ -37,7 +37,11 @@ export async function crearUsuario({ rol = 'usuario', nombre = 'Usuario de Prueb
     password: await bcrypt.hash('Prueba12345', 4),
     rol,
   });
-  const token = jwt.sign({ id: user._id, rol: user.rol }, env.jwtSecret, { expiresIn: '1h' });
+  const token = jwt.sign({ id: user._id, rol: user.rol }, env.jwtSecret, {
+    expiresIn: '1h',
+    issuer: env.jwtIssuer,
+    audience: env.jwtAudience,
+  });
   return { user, token };
 }
 

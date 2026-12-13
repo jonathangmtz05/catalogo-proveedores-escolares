@@ -11,6 +11,17 @@ beforeAll(async () => {
 });
 afterAll(() => mongoose.disconnect());
 
+describe('Cabeceras de seguridad', () => {
+  it('incluye CSP, nosniff y protección contra frames', async () => {
+    const res = await request(app).get('/api/health');
+
+    expect(res.headers['content-security-policy']).toContain("default-src 'self'");
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
+    expect(res.headers['x-frame-options']).toBe('SAMEORIGIN');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+});
+
 describe('Límite de intentos en el login', () => {
   it('bloquea con 429 después de 10 intentos fallidos', async () => {
     const intento = () =>

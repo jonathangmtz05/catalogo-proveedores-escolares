@@ -9,9 +9,11 @@ export function notFound(req, res) {
   });
 }
 
+import { ZodError } from 'zod';
+
 /**
- * Middleware central de errores. Normaliza los errores de Mongoose, JWT y CORS
- * a un contrato JSON único: { success, message, errors?, stack? }.
+ * Middleware central de errores. Normaliza los errores de Zod, Mongoose, JWT y
+ * CORS a un contrato JSON único: { success, message, errors?, stack? }.
  */
 export function errorHandler(err, req, res, next) {
   if (res.headersSent) {
@@ -22,7 +24,14 @@ export function errorHandler(err, req, res, next) {
   let message = err.message ?? 'Error interno del servidor';
   let errors = err.errors;
 
-  if (err.name === 'ValidationError') {
+  if (err instanceof ZodError) {
+    statusCode = 400;
+    message = 'Los datos enviados no son válidos';
+    errors = err.issues.map((issue) => ({
+      field: issue.path.join('.') || 'body',
+      message: issue.message,
+    }));
+  } else if (err.name === 'ValidationError') {
     statusCode = 400;
     message = 'Los datos enviados no son válidos';
     errors = Object.values(err.errors).map((error) => ({

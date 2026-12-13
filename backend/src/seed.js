@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 
 import { connectDB, disconnectDB } from './config/db.js';
+import { validarEntornoSeed } from './config/seedGuard.js';
 import Proveedor from './models/Proveedor.js';
 import User from './models/User.js';
 
@@ -172,6 +173,11 @@ async function sembrarProveedores() {
 }
 
 async function main() {
+  validarEntornoSeed({
+    adminPassword: USUARIOS[0].password,
+    userPassword: USUARIOS[1].password,
+  });
+
   console.log('Sembrando datos de demostración...');
 
   await connectDB();

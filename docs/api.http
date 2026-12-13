@@ -35,6 +35,37 @@ Authorization: Bearer {{token}}
 GET {{baseUrl}}/proveedores/mios?page=1&limit=12
 Authorization: Bearer {{token}}
 
+### 4.2 Cambiar contraseña (requiere token)
+# Devuelve un token nuevo; los tokens anteriores dejan de ser válidos.
+PUT {{baseUrl}}/auth/password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "passwordActual": "Admin12345",
+  "passwordNueva": "ClaveNueva2026"
+}
+
+### 4.3 Caso de error: body inválido (400 con errores por campo)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Al",
+  "email": "no-es-correo",
+  "password": "corta"
+}
+
+### 4.4 Caso de error: clave de operador de MongoDB (400)
+POST {{baseUrl}}/proveedores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombreEmpresa": "Intento de inyección",
+  "$where": "this.nombreEmpresa"
+}
+
 ### 5. Listar proveedores
 GET {{baseUrl}}/proveedores
 

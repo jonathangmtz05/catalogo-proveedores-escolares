@@ -9,7 +9,23 @@ el versionado [SemVer](https://semver.org/lang/es/).
 
 ### Añadido
 
-- 65 pruebas automatizadas del backend (Vitest + Supertest) y flujo de CI en GitHub Actions.
+- Etapa 2 (seguridad y robustez):
+  - Validación de entrada con Zod para registro, login, proveedores y filtros;
+    los errores se devuelven por campo con `{ success: false, message, errors }`.
+  - JWT firmado y verificado con `issuer` y `audience`; `passwordChangedAt`
+    invalida los tokens emitidos antes del último cambio de contraseña.
+  - Nuevo endpoint `PUT /api/auth/password`, que devuelve un token nuevo y
+    cierra las demás sesiones.
+  - Middleware que rechaza claves peligrosas de MongoDB (`$`, `.`,
+    `__proto__`…) en el body.
+  - `npm run seed` bloqueado en producción salvo `SEED_ALLOW_PROD=true` y
+    contraseñas propias de 12+ caracteres.
+  - Dependabot semanal para backend, frontend y GitHub Actions; `npm audit` sin
+    vulnerabilidades (override de `minimatch` a la versión corregida).
+  - Riesgo de `localStorage` y alternativa con cookies `httpOnly` documentados
+    en `docs/PLAN_TECNICO.md`.
+- Confirmación de contraseña en el formulario de registro.
+- 85 pruebas automatizadas del backend (Vitest + Supertest) y flujo de CI en GitHub Actions.
 - Buscador con retraso sincronizado a la URL, orden y paginación (`page`, `limit`, `sort`) en API e interfaz.
 - Propiedad de proveedores (`creadoPor`, `actualizadoPor`): solo el autor o un admin puede editar.
 - Vista y endpoint "Mis proveedores" (`/mis-proveedores`, `GET /api/proveedores/mios`).

@@ -26,6 +26,7 @@ const UserSchema = new mongoose.Schema(
       type: String,
       required: [true, 'La contraseña es obligatoria'],
       minlength: [8, 'La contraseña debe tener al menos 8 caracteres'],
+      maxlength: [72, 'La contraseña no puede exceder 72 caracteres'],
       select: false,
     },
     rol: {
@@ -36,6 +37,11 @@ const UserSchema = new mongoose.Schema(
       },
       default: 'usuario',
     },
+    // Los tokens emitidos antes de esta marca dejan de ser válidos.
+    passwordChangedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
@@ -44,12 +50,27 @@ const UserSchema = new mongoose.Schema(
   }
 );
 
+UserSchema.pre('save', function registrarCambioPassword() {
+  if (!this.isModified('password')) return;
+
+  this.passwordChangedAt = new Date();
+});
+
 /**
  * Compara una contraseña en texto plano con el hash almacenado.
  * Requiere que el documento se haya consultado con `.select('+password')`.
  */
 UserSchema.methods.compararPassword = function compararPassword(candidata) {
   return bcrypt.compare(candidata, this.password);
+};
+
+/**
+ * Indica si la contraseña se cambió después de emitir un token (iat en segundos).
+ */
+UserSchema.methods.passwordCambiadaDespuesDe = function passwordCambiadaDespuesDe(iatSegundos) {
+  if (!this.passwordChangedAt || !iatSegundos) return false;
+
+  return Math.floor(this.passwordChangedAt.getTime() / 1000) > iatSegundos;
 };
 
 /**

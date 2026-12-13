@@ -119,11 +119,14 @@ Crea 10 proveedores y dos cuentas de prueba:
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/proveedores_escolares` | Base de datos local |
 | `JWT_SECRET` | cadena aleatoria larga | Firma de tokens |
 | `JWT_EXPIRES_IN` | `1d` | Vigencia del token |
+| `JWT_ISSUER` | `catalogo-proveedores-escolares` | Emisor del token (opcional) |
+| `JWT_AUDIENCE` | `catalogo-proveedores-escolares-web` | Audiencia del token (opcional) |
 | `CORS_ORIGIN` | `http://localhost:5173,http://127.0.0.1:5173` | Orígenes permitidos (separados por coma) |
 | `SEED_ADMIN_EMAIL` | `admin@lalaguna.mx` | Correo del admin creado por el seed (opcional) |
 | `SEED_ADMIN_PASSWORD` | `Admin12345` | Contraseña del admin del seed (opcional) |
 | `SEED_USER_EMAIL` | `usuario@lalaguna.mx` | Correo del usuario creado por el seed (opcional) |
 | `SEED_USER_PASSWORD` | `Usuario12345` | Contraseña del usuario del seed (opcional) |
+| `SEED_ALLOW_PROD` | `false` | Permite el seed en producción con contraseñas propias de 12+ caracteres |
 
 ### Frontend
 
@@ -142,6 +145,7 @@ Crea 10 proveedores y dos cuentas de prueba:
 | POST | `/api/auth/register` | No | Crea una cuenta y devuelve token JWT |
 | POST | `/api/auth/login` | No | Inicia sesión y devuelve token JWT |
 | GET | `/api/auth/me` | Bearer | Datos del usuario autenticado |
+| PUT | `/api/auth/password` | Bearer | Cambia la contraseña e invalida las sesiones anteriores |
 | GET | `/api/proveedores` | No | Lista con `municipio`, `giro`, `q`, `sort` (`nombre`, `-nombre`, `recientes`, `antiguos`), `page` y `limit` (máx. 50) |
 | GET | `/api/proveedores/mios` | Bearer | Proveedores creados por el usuario autenticado (mismos parámetros) |
 | GET | `/api/proveedores/:id` | No | Ficha de un proveedor |

@@ -61,15 +61,50 @@ Mongoose. Cualquier cambio se hace en ambos lugares.
 | DELETE | `/api/proveedores/:id` | Solo admin | Baja |
 | POST | `/api/auth/register` | Público | Registro |
 | POST | `/api/auth/login` | Público | Inicio de sesión |
+| GET | `/api/auth/me` | Usuario autenticado | Sesión actual |
+| PUT | `/api/auth/password` | Usuario autenticado | Cambio de contraseña |
 
 ## Decisiones de seguridad
 
-- Contraseñas con `bcryptjs` (nunca en texto plano).
-- JWT firmado con un secreto largo y distinto por entorno.
+- Contraseñas con `bcryptjs` (nunca en texto plano). Política: 8 a 72
+  caracteres, con al menos una letra y un número.
+- JWT firmado con un secreto largo y distinto por entorno, con `issuer` y
+  `audience`; el backend rechaza tokens emitidos para otro emisor o cliente.
 - El rol viaja dentro del token y se vuelve a validar en el backend.
+- `passwordChangedAt` invalida los tokens emitidos antes del último cambio de
+  contraseña: al cambiarla, las demás sesiones quedan cerradas.
+- Validación de entrada con Zod (`backend/src/validation/schemas.js`) en body y
+  query string. Los campos desconocidos se descartan y los errores se devuelven
+  por campo con el contrato `{ success: false, message, errors }`.
+- Middleware `rechazarClavesPeligrosas`: bloquea claves que empiezan con `$`,
+  contienen `.` o son `__proto__`/`constructor`/`prototype`, para frenar
+  inyección de operadores de MongoDB.
+- `helmet` (CSP, `X-Content-Type-Options`, `X-Frame-Options`, sin
+  `X-Powered-By`), `compression` y `express-rate-limit` (10 intentos/15 min en
+  autenticación, 300 solicitudes/15 min en la API).
 - `DELETE` se protege en backend con `protect` + `adminOnly`; la UI solo oculta
   el botón como refuerzo, nunca como única defensa.
+- `npm run seed` se bloquea con `NODE_ENV=production` salvo
+  `SEED_ALLOW_PROD=true` y contraseñas propias de al menos 12 caracteres.
 - `.env` y `node_modules` fuera de Git; `.env.example` sin secretos reales.
+- Dependabot revisa semanalmente `backend`, `frontend` y las GitHub Actions;
+  `npm audit` se mantiene sin vulnerabilidades conocidas (override de
+  `minimatch` a la versión corregida).
+
+### Riesgo conocido: token en `localStorage`
+
+El frontend guarda el JWT en `localStorage` para que la sesión sobreviva al
+recargar. Es simple y suficiente para un proyecto escolar, pero **cualquier XSS
+puede leer el token**. Mitigaciones actuales y pendientes:
+
+- React escapa el contenido por defecto y el backend valida y normaliza todo lo
+  que entra; aun así, ninguna app escapa al 100 % de un XSS.
+- El token expira (1 día por defecto) y cambiar la contraseña invalida los
+  tokens anteriores.
+- **Alternativa de nivel avanzado:** emitir el JWT en una cookie `httpOnly`,
+  `Secure` y `SameSite=Strict`, con protección CSRF (token o doble envío) y CORS
+  con credenciales. Implica cambiar el flujo de autenticación del frontend y del
+  backend; se deja documentado como mejora futura, no como deuda urgente.
 
 ## Checklist de cierre — Fase 1
 
