@@ -9,6 +9,16 @@ el versionado [SemVer](https://semver.org/lang/es/).
 
 ### Añadido
 
+- Etapa 3 (pruebas automatizadas y CI):
+  - Vitest + React Testing Library con 35 pruebas de frontend
+    (`AuthContext`, `ProtectedRoute`, formularios, filtros y cliente HTTP).
+  - Playwright con 5 flujos E2E sobre una base aislada `proveedores_e2e`:
+    registro → alta → ficha → edición → borrado admin, login fallido, ruta
+    protegida, filtros y sesión persistente.
+  - CI con tres jobs (backend, frontend y E2E), `format:check`, umbrales de
+    cobertura y artefactos descargables de cobertura y del reporte Playwright.
+  - Script `seed:e2e` con guarda que impide borrar una base cuyo nombre no
+    contenga `e2e`.
 - Etapa 2 (seguridad y robustez):
   - Validación de entrada con Zod para registro, login, proveedores y filtros;
     los errores se devuelven por campo con `{ success: false, message, errors }`.
@@ -27,7 +37,8 @@ el versionado [SemVer](https://semver.org/lang/es/).
   - Riesgo de `localStorage` y alternativa con cookies `httpOnly` documentados
     en `docs/PLAN_TECNICO.md`.
 - Confirmación de contraseña en el formulario de registro.
-- 85 pruebas automatizadas del backend (Vitest + Supertest) y flujo de CI en GitHub Actions.
+- 85 pruebas automatizadas del backend (Vitest + Supertest) y 35 del frontend
+  (Vitest + React Testing Library), más 5 flujos E2E con Playwright.
 - Buscador con retraso sincronizado a la URL, orden y paginación (`page`, `limit`, `sort`) en API e interfaz.
 - Propiedad de proveedores (`creadoPor`, `actualizadoPor`): solo el autor o un admin puede editar.
 - Vista y endpoint "Mis proveedores" (`/mis-proveedores`, `GET /api/proveedores/mios`).

@@ -24,6 +24,14 @@ export default defineConfig({
       include: ['src/**/*.js'],
       exclude: ['src/server.js', 'src/seed.js'],
       reporter: ['text', 'lcov'],
+      thresholds: {
+        lines: 85,
+        functions: 90,
+        branches: 70,
+        // Meta del plan: al menos 75 % en controladores y middleware críticos.
+        'src/controllers/**': { lines: 75 },
+        'src/middleware/**': { lines: 75 },
+      },
     },
   },
 });

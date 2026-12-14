@@ -222,8 +222,10 @@ campos inválidos devuelve `400` con errores por campo; los headers incluyen
 
 #### 3.1 Backend
 
-- [ ] Instalar `vitest`, `supertest` y `mongodb-memory-server`.
-- [ ] Probar:
+- [x] Instalar `vitest` y `supertest`. Las pruebas usan una base real aislada
+      (`proveedores_test`); en CI se levanta MongoDB 8 como servicio, así que no
+      hace falta `mongodb-memory-server`.
+- [x] Probar:
       - health `200` y `503`;
       - registro, duplicado, contraseña débil y correo inválido;
       - login correcto, incorrecto y sin campos;
@@ -232,30 +234,38 @@ campos inválidos devuelve `400` con errores por campo; los headers incluyen
       - alta, edición, borrado; permisos de dueño/admin;
       - `404` de proveedor y de ruta;
       - validaciones de Mongoose y contrato de errores.
-- [ ] Separar pruebas en `backend/tests/` con helpers de login y datos.
+- [x] Separar pruebas en `backend/tests/` con helpers de login y datos.
 
 #### 3.2 Frontend
 
-- [ ] Vitest + React Testing Library.
-- [ ] Probar `AuthContext`, `ProtectedRoute`, validaciones de
-      `ProveedorForm` y filtros de `ProveedoresList`.
-- [ ] Playwright para 5 flujos E2E:
+- [x] Vitest + React Testing Library (`frontend/tests/`).
+- [x] Probar `AuthContext`, `ProtectedRoute`, validaciones de
+      `ProveedorForm`, filtros de `ProveedoresList`, `Login`, `Register` y el
+      cliente HTTP.
+- [x] Playwright para 5 flujos E2E (`frontend/e2e/`):
       registro → alta → ficha → edición → borrado admin;
       login fallido; ruta protegida; filtros; sesión persistente.
 
 #### 3.3 CI
 
-- [ ] Crear `.github/workflows/ci.yml`:
+- [x] Extender `.github/workflows/ci.yml`:
       - Node 22, caché de npm;
-      - `npm ci`, lint y build en frontend;
-      - lint y tests en backend;
-      - tests frontend;
-      - artefacto de cobertura.
-- [ ] Proteger la rama `main`/`jonycopia` con CI obligatorio.
-- [ ] Meta de cobertura: ≥ 75 % en controladores y middleware críticos.
+      - `npm ci`, lint, `format:check`, pruebas y build en frontend;
+      - lint, `format:check` y tests con cobertura en backend;
+      - job E2E con MongoDB 8 y Chromium de Playwright;
+      - artefactos de cobertura y del reporte Playwright.
+- [ ] Proteger la rama `main`/`jonycopia` con CI obligatorio (requiere
+      configurarlo en la interfaz de GitHub).
+- [x] Meta de cobertura: ≥ 75 % en controladores y middleware críticos
+      (umbrales en `backend/vitest.config.js`).
 
 **Criterio de aceptación:** un PR con un fallo intencional no pasa CI; el
 reporte de cobertura se descarga desde Actions.
+
+**Resultado:** 85 pruebas de backend (93.3 % de líneas), 35 de frontend y 5
+flujos E2E. Los E2E levantan una API en el puerto 4100 y Vite en 5174 sobre una
+base `proveedores_e2e` que se recrea y siembra antes de cada corrida, de modo
+que nunca tocan la base de desarrollo.
 
 **Esfuerzo:** 1.5–2 días.
 

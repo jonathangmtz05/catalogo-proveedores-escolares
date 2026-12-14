@@ -12,6 +12,7 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed": "node src/seed.js",
+    "seed:e2e": "node scripts/preparar-e2e.js",
     "lint": "oxlint src tests",
     "lint:fix": "oxlint src --fix",
     "format": "prettier --write \"src/**/*.js\"",

@@ -106,6 +106,24 @@ puede leer el token**. Mitigaciones actuales y pendientes:
   con credenciales. Implica cambiar el flujo de autenticación del frontend y del
   backend; se deja documentado como mejora futura, no como deuda urgente.
 
+## Estrategia de pruebas
+
+| Nivel | Herramienta | Dónde | Qué cubre |
+| --- | --- | --- | --- |
+| API | Vitest + Supertest + MongoDB real de pruebas | `backend/tests/` | Contrato de errores, auth, permisos, filtros y validaciones |
+| Componentes | Vitest + React Testing Library + jsdom | `frontend/tests/` | Sesión, rutas protegidas, formularios, filtros y cliente HTTP |
+| E2E | Playwright (Chromium) | `frontend/e2e/` | 5 flujos reales de usuario en el navegador |
+
+Reglas de aislamiento:
+
+- Las pruebas de API usan `proveedores_test` (`MONGODB_URI_TEST`); nunca la base
+  de desarrollo.
+- Los E2E usan `proveedores_e2e`, se siembran antes de cada corrida y levantan
+  sus propios servidores en los puertos 4100 (API) y 5174 (Vite).
+- `backend/scripts/preparar-e2e.js` se niega a borrar una base cuyo nombre no
+  contenga `e2e`.
+- En CI cada job levanta su propio servicio de MongoDB 8.
+
 ## Checklist de cierre — Fase 1
 
 - [x] Estructura raíz `backend/` + `frontend/` y `.gitignore`
@@ -122,14 +140,15 @@ puede leer el token**. Mitigaciones actuales y pendientes:
 
 ## Estado actual y siguiente paso
 
-Las fases 1 a 4 están implementadas y verificadas; solo queda pendiente el
-despliegue en OCI. La ruta para elevar el proyecto a nivel profesional se
-detalla en [`PLAN_MEJORA_PROFESIONAL.md`](./PLAN_MEJORA_PROFESIONAL.md), que
-incluye etapas, esfuerzos, criterios de aceptación y backlog priorizado.
+Las fases 1 a 4 están implementadas y verificadas. Del plan de mejora están
+completas las etapas 0 a 3 (base profesional, seguridad, pruebas y CI); la
+siguiente es la etapa 4 (UX/UI y accesibilidad). El despliegue en OCI sigue
+pendiente de autorización.
 
 Antes de iniciar una etapa nueva:
 
 1. Confirmar que `/api/health` responda `200`.
-2. Ejecutar `npm run lint` y `npm run build` en la raíz.
+2. Ejecutar `npm run lint`, `npm run format:check`, `npm test` y `npm run build`
+   en la raíz.
 3. Revisar el checklist de la etapa correspondiente en el plan de mejora.
 

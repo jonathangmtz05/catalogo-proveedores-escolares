@@ -29,10 +29,18 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
+      - run: npm run format:check
       - run: npm run test:coverage
+      - name: Publicar cobertura del backend
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-backend
+          path: backend/coverage
+          if-no-files-found: ignore
 
   frontend:
-    name: Frontend (lint + build)
+    name: Frontend (lint + unitarias + build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -47,4 +55,52 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:coverage
       - run: npm run build
+      - name: Publicar cobertura del frontend
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-frontend
+          path: frontend/coverage
+          if-no-files-found: ignore
+
+  e2e:
+    name: Frontend (E2E)
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      E2E_MONGODB_URI: mongodb://127.0.0.1:27017/proveedores_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
+        run: npm ci
+      - name: Instalar dependencias del backend (las usa el seed E2E)
+        working-directory: backend
+        run: npm ci
+      - name: Instalar Chromium de Playwright
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar flujos E2E
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Publicar reporte de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: frontend/playwright-report
+          if-no-files-found: ignore

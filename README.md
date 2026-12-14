@@ -15,6 +15,8 @@ Matamoros.
 | 5 | README final, auditoría y ensayo de demo | ⏳ Pendiente |
 | Mejora 0 | Higiene: formato, scripts raíz, licencia y acentos | ✅ Completada |
 | Mejora 1 | Producto: búsqueda, paginación, orden, autoría, toasts y skeletons | ✅ Completada (perfil y panel admin opcionales pendientes) |
+| Mejora 2 | Seguridad: Zod, JWT con issuer/audience, seed protegido y auditoría | ✅ Completada |
+| Mejora 3 | Pruebas: backend, componentes y E2E con Playwright + CI | ✅ Completada |
 
 ## Estructura
 
@@ -29,6 +31,8 @@ catalogo-proveedores-escolares/
 │   │   ├── routes/          # Routers de Express
 │   │   ├── app.js           # Configuración de Express
 │   │   └── server.js        # Arranque y cierre ordenado
+│   ├── tests/               # Pruebas de API (Vitest + Supertest)
+│   ├── scripts/             # Utilidades (preparar base E2E)
 │   ├── .env.example
 │   └── package.json         # ES Modules ("type": "module")
 ├── frontend/
@@ -38,6 +42,8 @@ catalogo-proveedores-escolares/
 │   │   ├── services/api.js  # Cliente HTTP centralizado
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── tests/               # Pruebas de componentes (Vitest + RTL)
+│   ├── e2e/                 # Flujos E2E (Playwright)
 │   ├── .env.example
 │   └── package.json
 ├── docs/
@@ -175,18 +181,21 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 - `npm run format`: aplica Prettier en ambos proyectos
 - `npm run format:check`: verifica el formato sin modificar archivos
 - `npm run build`: compila el frontend para producción
+- `npm test`: pruebas de backend y de componentes del frontend
+- `npm run test:coverage`: ambas suites con reporte de cobertura
+- `npm run test:e2e`: flujos E2E con Playwright
 
 ### Backend
 
 - `npm run dev`: servidor con recarga automática (nodemon)
 - `npm start`: servidor en modo normal
 - `npm run seed`: crea 10 proveedores y 2 usuarios de demostración (idempotente)
+- `npm run seed:e2e`: recrea y siembra la base `proveedores_e2e` para Playwright
 - `npm run lint`: análisis estático con Oxlint
 - `npm run format`: aplica Prettier a `src/`
 - `npm run format:check`: verifica el formato
-
 - `npm test`: pruebas automatizadas (Vitest + Supertest, usan la base `proveedores_test`)
-- `npm run test:coverage`: pruebas con reporte de cobertura
+- `npm run test:coverage`: pruebas con reporte de cobertura y umbrales
 
 ### Frontend
 
@@ -194,8 +203,21 @@ Oracle Cloud Infrastructure está en `docs/DESPLIEGUE_OCI.md`.
 - `npm run build`: compilación de producción en `dist/`
 - `npm run preview`: previsualización del build
 - `npm run lint`: análisis estático con Oxlint
-- `npm run format`: aplica Prettier a `src/`
+- `npm run format`: aplica Prettier a `src/`, `tests/` y `e2e/`
 - `npm run format:check`: verifica el formato
+- `npm test`: pruebas de componentes (Vitest + React Testing Library)
+- `npm run test:coverage`: pruebas con reporte de cobertura
+- `npm run test:e2e`: flujos E2E con Playwright (requiere MongoDB local)
+
+### Pruebas E2E
+
+1. Instala el navegador una sola vez: `npx playwright install chromium`.
+2. Asegúrate de tener MongoDB en `127.0.0.1:27017`.
+3. Ejecuta `npm run test:e2e` dentro de `frontend/`.
+
+Playwright levanta su propia API en el puerto 4100 con la base aislada
+`proveedores_e2e`, recrea y siembra los datos antes de cada corrida y sirve Vite
+en el puerto 5174. Nada de esto toca la base de desarrollo.
 
 Las convenciones de ramas, commits y calidad están en
 [`CONTRIBUTING.md`](./CONTRIBUTING.md).
