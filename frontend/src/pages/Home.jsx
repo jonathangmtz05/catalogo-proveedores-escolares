@@ -16,7 +16,6 @@ export default function Home() {
       <section className="hero">
         <div className="container hero__grid">
           <div className="hero__content">
-            <p className="eyebrow">Proyecto 18 · MERN + OCI</p>
             <h1>
               El directorio escolar de la <span>Comarca Lagunera</span>
             </h1>
