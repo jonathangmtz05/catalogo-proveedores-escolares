@@ -77,6 +77,9 @@ describe('POST /api/proveedores (alta)', () => {
       .send({ ...datos, nombreEmpresa: 'REPETIDA' });
     expect(res.status).toBe(409);
     expect(res.body.message).toMatch(/ya existe un proveedor/i);
+    expect(res.body.errors).toEqual(
+      expect.arrayContaining([expect.objectContaining({ field: 'nombreEmpresa' })])
+    );
   });
 
   it('permite el mismo nombre en otro municipio', async () => {

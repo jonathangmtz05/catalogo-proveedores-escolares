@@ -12,6 +12,8 @@ el versionado [SemVer](https://semver.org/lang/es/).
 - Etapa 2 (seguridad y robustez):
   - Validación de entrada con Zod para registro, login, proveedores y filtros;
     los errores se devuelven por campo con `{ success: false, message, errors }`.
+  - Los errores de índice duplicado (`409`) también se normalizan como
+    `errors: [{ field, message }]`, sin exponer valores internos de MongoDB.
   - JWT firmado y verificado con `issuer` y `audience`; `passwordChangedAt`
     invalida los tokens emitidos antes del último cambio de contraseña.
   - Nuevo endpoint `PUT /api/auth/password`, que devuelve un token nuevo y

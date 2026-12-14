@@ -1,3 +1,5 @@
+import { ZodError } from 'zod';
+
 /**
  * Middleware para rutas inexistentes. Devuelve siempre JSON para que el
  * frontend pueda mostrar un mensaje claro.
@@ -8,8 +10,6 @@ export function notFound(req, res) {
     message: `Ruta no encontrada: ${req.method} ${req.originalUrl}`,
   });
 }
-
-import { ZodError } from 'zod';
 
 /**
  * Middleware central de errores. Normaliza los errores de Zod, Mongoose, JWT y
@@ -43,12 +43,20 @@ export function errorHandler(err, req, res, next) {
     message = `Identificador inválido: ${err.value}`;
   } else if (err.code === 11000) {
     statusCode = 409;
-    errors = err.keyValue;
-    message = err.keyValue?.nombreEmpresa
+    const campos = Object.keys(err.keyValue ?? {});
+    message = campos.includes('nombreEmpresa')
       ? 'Ya existe un proveedor con ese nombre en ese municipio'
-      : err.keyValue?.email
+      : campos.includes('email')
         ? 'Ya existe una cuenta con ese correo'
         : 'Ya existe un registro con esos datos';
+    // Se marca un solo campo para no repetir el mismo mensaje dos veces:
+    // el índice único de proveedores es la pareja nombre + municipio.
+    const campo = campos.includes('nombreEmpresa')
+      ? 'nombreEmpresa'
+      : campos.includes('email')
+        ? 'email'
+        : campos[0];
+    errors = campo ? [{ field: campo, message }] : undefined;
   } else if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     message = 'Token inválido';
