@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { DetailSkeleton } from '../components/Skeletons.jsx';
+import { Alert, Button, ButtonLink, FormField } from '../components/ui/index.js';
 import { GIROS, MUNICIPIOS } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useToast } from '../hooks/useToast.js';
 import { api } from '../services/api.js';
 
@@ -65,10 +67,6 @@ function validarCampos(datos) {
   return errores;
 }
 
-function FieldError({ message }) {
-  return message ? <small className="field__error">{message}</small> : null;
-}
-
 export default function ProveedorForm() {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -82,6 +80,14 @@ export default function ProveedorForm() {
   const [enviando, setEnviando] = useState(false);
   const [cargando, setCargando] = useState(esEdicion);
   const [loadError, setLoadError] = useState('');
+  const formRef = useRef(null);
+
+  usePageMeta({
+    title: esEdicion ? 'Editar proveedor' : 'Registrar proveedor',
+    description: esEdicion
+      ? 'Actualiza los datos de contacto de un proveedor escolar.'
+      : 'Publica un proveedor escolar en el catálogo de la Comarca Lagunera.',
+  });
 
   useEffect(() => {
     if (!esEdicion) return undefined;
@@ -111,6 +117,12 @@ export default function ProveedorForm() {
     setDatos((previo) => ({ ...previo, [campo]: valor }));
   }
 
+  function enfocarPrimerError() {
+    requestAnimationFrame(() => {
+      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+    });
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setError('');
@@ -118,7 +130,10 @@ export default function ProveedorForm() {
     const errores = validarCampos(datos);
     setFieldErrors(errores);
 
-    if (Object.keys(errores).length > 0) return;
+    if (Object.keys(errores).length > 0) {
+      enfocarPrimerError();
+      return;
+    }
 
     setEnviando(true);
 
@@ -149,6 +164,7 @@ export default function ProveedorForm() {
         setFieldErrors(
           Object.fromEntries(err.details.map((detalle) => [detalle.field, detalle.message]))
         );
+        enfocarPrimerError();
       }
     } finally {
       setEnviando(false);
@@ -178,12 +194,9 @@ export default function ProveedorForm() {
           <Link to="/proveedores" className="back-link">
             ← Volver al listado
           </Link>
-          <div className="alert alert--error" role="alert">
-            <div>
-              <strong>No se pudo cargar el proveedor</strong>
-              <p>{loadError}</p>
-            </div>
-          </div>
+          <Alert tone="error" title="No se pudo cargar el proveedor">
+            <p>{loadError}</p>
+          </Alert>
         </div>
       </div>
     );
@@ -206,133 +219,144 @@ export default function ProveedorForm() {
             {user ? ` Sesión de ${user.nombre}.` : ''}
           </p>
 
-          <form className="form-grid" onSubmit={handleSubmit} noValidate>
+          <form ref={formRef} className="form-grid" onSubmit={handleSubmit} noValidate>
             {error ? (
-              <div className="alert alert--error form-grid__full" role="alert">
+              <Alert tone="error" className="form-grid__full">
                 <p>{error}</p>
-              </div>
+              </Alert>
             ) : null}
 
-            <label className="field form-grid__full">
-              <span>Nombre de la empresa *</span>
-              <input
-                type="text"
-                value={datos.nombreEmpresa}
-                onChange={(event) => actualizar('nombreEmpresa', event.target.value)}
-                placeholder="Papelería La Laguna"
-                aria-invalid={Boolean(fieldErrors.nombreEmpresa)}
-              />
-              <FieldError message={fieldErrors.nombreEmpresa} />
-            </label>
+            <FormField
+              label="Nombre de la empresa *"
+              error={fieldErrors.nombreEmpresa}
+              className="form-grid__full"
+            >
+              {(props) => (
+                <input
+                  {...props}
+                  type="text"
+                  value={datos.nombreEmpresa}
+                  onChange={(event) => actualizar('nombreEmpresa', event.target.value)}
+                  placeholder="Papelería La Laguna"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Giro comercial *</span>
-              <select
-                value={datos.giro}
-                onChange={(event) => actualizar('giro', event.target.value)}
-                aria-invalid={Boolean(fieldErrors.giro)}
-              >
-                <option value="">Selecciona un giro</option>
-                {GIROS.map((giro) => (
-                  <option key={giro} value={giro}>
-                    {giro}
-                  </option>
-                ))}
-              </select>
-              <FieldError message={fieldErrors.giro} />
-            </label>
+            <FormField label="Giro comercial *" error={fieldErrors.giro}>
+              {(props) => (
+                <select
+                  {...props}
+                  value={datos.giro}
+                  onChange={(event) => actualizar('giro', event.target.value)}
+                >
+                  <option value="">Selecciona un giro</option>
+                  {GIROS.map((giro) => (
+                    <option key={giro} value={giro}>
+                      {giro}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Municipio *</span>
-              <select
-                value={datos.municipio}
-                onChange={(event) => actualizar('municipio', event.target.value)}
-                aria-invalid={Boolean(fieldErrors.municipio)}
-              >
-                <option value="">Selecciona un municipio</option>
-                {MUNICIPIOS.map((municipio) => (
-                  <option key={municipio} value={municipio}>
-                    {municipio}
-                  </option>
-                ))}
-              </select>
-              <FieldError message={fieldErrors.municipio} />
-            </label>
+            <FormField label="Municipio *" error={fieldErrors.municipio}>
+              {(props) => (
+                <select
+                  {...props}
+                  value={datos.municipio}
+                  onChange={(event) => actualizar('municipio', event.target.value)}
+                >
+                  <option value="">Selecciona un municipio</option>
+                  {MUNICIPIOS.map((municipio) => (
+                    <option key={municipio} value={municipio}>
+                      {municipio}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Nombre de contacto *</span>
-              <input
-                type="text"
-                value={datos.nombreContacto}
-                onChange={(event) => actualizar('nombreContacto', event.target.value)}
-                placeholder="Ana Torres"
-                aria-invalid={Boolean(fieldErrors.nombreContacto)}
-              />
-              <FieldError message={fieldErrors.nombreContacto} />
-            </label>
+            <FormField label="Nombre de contacto *" error={fieldErrors.nombreContacto}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="text"
+                  value={datos.nombreContacto}
+                  onChange={(event) => actualizar('nombreContacto', event.target.value)}
+                  placeholder="Ana Torres"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Teléfono *</span>
-              <input
-                type="tel"
-                inputMode="numeric"
-                value={datos.telefono}
-                onChange={(event) => actualizar('telefono', event.target.value)}
-                placeholder="8711234567"
-                aria-invalid={Boolean(fieldErrors.telefono)}
-              />
-              <FieldError message={fieldErrors.telefono} />
-            </label>
+            <FormField label="Teléfono *" error={fieldErrors.telefono}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="tel"
+                  inputMode="numeric"
+                  value={datos.telefono}
+                  onChange={(event) => actualizar('telefono', event.target.value)}
+                  placeholder="8711234567"
+                />
+              )}
+            </FormField>
 
-            <label className="field form-grid__full">
-              <span>Correo de contacto *</span>
-              <input
-                type="email"
-                value={datos.emailContacto}
-                onChange={(event) => actualizar('emailContacto', event.target.value)}
-                placeholder="contacto@proveedor.mx"
-                aria-invalid={Boolean(fieldErrors.emailContacto)}
-              />
-              <FieldError message={fieldErrors.emailContacto} />
-            </label>
+            <FormField
+              label="Correo de contacto *"
+              error={fieldErrors.emailContacto}
+              className="form-grid__full"
+            >
+              {(props) => (
+                <input
+                  {...props}
+                  type="email"
+                  value={datos.emailContacto}
+                  onChange={(event) => actualizar('emailContacto', event.target.value)}
+                  placeholder="contacto@proveedor.mx"
+                />
+              )}
+            </FormField>
 
-            <label className="field form-grid__full">
-              <span>Dirección *</span>
-              <input
-                type="text"
-                value={datos.direccion}
-                onChange={(event) => actualizar('direccion', event.target.value)}
-                placeholder="Av. Juárez 123, Centro"
-                aria-invalid={Boolean(fieldErrors.direccion)}
-              />
-              <FieldError message={fieldErrors.direccion} />
-            </label>
+            <FormField
+              label="Dirección *"
+              error={fieldErrors.direccion}
+              className="form-grid__full"
+            >
+              {(props) => (
+                <input
+                  {...props}
+                  type="text"
+                  value={datos.direccion}
+                  onChange={(event) => actualizar('direccion', event.target.value)}
+                  placeholder="Av. Juárez 123, Centro"
+                />
+              )}
+            </FormField>
 
-            <label className="field form-grid__full">
-              <span>Descripción</span>
-              <textarea
-                rows="4"
-                value={datos.descripcion}
-                onChange={(event) => actualizar('descripcion', event.target.value)}
-                placeholder="Productos, servicios, facturación y tiempos de entrega."
-                aria-invalid={Boolean(fieldErrors.descripcion)}
-              />
-              <small className="field__hint">
-                {datos.descripcion.trim().length}/500 caracteres
-              </small>
-              <FieldError message={fieldErrors.descripcion} />
-            </label>
+            <FormField
+              label="Descripción"
+              error={fieldErrors.descripcion}
+              hint={`${datos.descripcion.trim().length}/500 caracteres`}
+              className="form-grid__full"
+            >
+              {(props) => (
+                <textarea
+                  {...props}
+                  rows="4"
+                  value={datos.descripcion}
+                  onChange={(event) => actualizar('descripcion', event.target.value)}
+                  placeholder="Productos, servicios, facturación y tiempos de entrega."
+                />
+              )}
+            </FormField>
 
             <div className="form-actions form-grid__full">
-              <button type="submit" className="btn btn--primary" disabled={enviando}>
+              <Button type="submit" disabled={enviando}>
                 {enviando ? 'Guardando...' : esEdicion ? 'Guardar cambios' : 'Guardar proveedor'}
-              </button>
-              <Link
-                to={esEdicion ? `/proveedores/${id}` : '/proveedores'}
-                className="btn btn--ghost"
-              >
+              </Button>
+              <ButtonLink to={esEdicion ? `/proveedores/${id}` : '/proveedores'} variant="ghost">
                 Cancelar
-              </Link>
+              </ButtonLink>
             </div>
           </form>
         </section>

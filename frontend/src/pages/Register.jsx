@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
+import { Alert, Button, FormField } from '../components/ui/index.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -16,6 +18,11 @@ export default function Register() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
+
+  usePageMeta({
+    title: 'Crear cuenta',
+    description: 'Crea una cuenta para publicar proveedores escolares de la Comarca Lagunera.',
+  });
 
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
@@ -91,74 +98,71 @@ export default function Register() {
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {error ? (
-              <div className="alert alert--error" role="alert">
+              <Alert tone="error">
                 <p>{error}</p>
-              </div>
+              </Alert>
             ) : null}
 
-            <label className="field">
-              <span>Nombre completo</span>
-              <input
-                type="text"
-                autoComplete="name"
-                value={nombre}
-                onChange={(event) => setNombre(event.target.value)}
-                placeholder="Nombre y apellidos"
-                aria-invalid={Boolean(fieldErrors.nombre)}
-              />
-              {fieldErrors.nombre ? (
-                <small className="field__error">{fieldErrors.nombre}</small>
-              ) : null}
-            </label>
+            <FormField label="Nombre completo" error={fieldErrors.nombre}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="text"
+                  autoComplete="name"
+                  autoFocus
+                  value={nombre}
+                  onChange={(event) => setNombre(event.target.value)}
+                  placeholder="Nombre y apellidos"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Correo electrónico</span>
-              <input
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="usuario@correo.com"
-                aria-invalid={Boolean(fieldErrors.email)}
-              />
-              {fieldErrors.email ? (
-                <small className="field__error">{fieldErrors.email}</small>
-              ) : null}
-            </label>
+            <FormField label="Correo electrónico" error={fieldErrors.email}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="usuario@correo.com"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Contraseña</span>
-              <input
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Mínimo 8 caracteres, con letra y número"
-                aria-invalid={Boolean(fieldErrors.password)}
-              />
-              {fieldErrors.password ? (
-                <small className="field__error">{fieldErrors.password}</small>
-              ) : null}
-            </label>
+            <FormField
+              label="Contraseña"
+              error={fieldErrors.password}
+              hint="Mínimo 8 caracteres, con letra y número"
+            >
+              {(props) => (
+                <input
+                  {...props}
+                  type="password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Mínimo 8 caracteres"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Confirmar contraseña</span>
-              <input
-                type="password"
-                autoComplete="new-password"
-                value={confirmarPassword}
-                onChange={(event) => setConfirmarPassword(event.target.value)}
-                placeholder="Repite la contraseña"
-                aria-invalid={Boolean(fieldErrors.confirmarPassword)}
-              />
-              {fieldErrors.confirmarPassword ? (
-                <small className="field__error">{fieldErrors.confirmarPassword}</small>
-              ) : null}
-            </label>
+            <FormField label="Confirmar contraseña" error={fieldErrors.confirmarPassword}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmarPassword}
+                  onChange={(event) => setConfirmarPassword(event.target.value)}
+                  placeholder="Repite la contraseña"
+                />
+              )}
+            </FormField>
 
-            <button type="submit" className="btn btn--primary" disabled={enviando}>
+            <Button type="submit" disabled={enviando}>
               {enviando ? 'Creando cuenta...' : 'Crear cuenta'}
-            </button>
+            </Button>
           </form>
 
           <p className="auth-card__switch">

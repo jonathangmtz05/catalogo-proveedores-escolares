@@ -3,10 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import { DetailSkeleton } from '../components/Skeletons.jsx';
+import { Alert, Button, ButtonLink, Card, EmptyState } from '../components/ui/index.js';
 import { GIRO_ICONS } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useToast } from '../hooks/useToast.js';
 import { api } from '../services/api.js';
+import { enlaceWhatsApp, formatearFecha, formatearTelefono, soloDigitos } from '../utils/format.js';
 
 function inicialesDe(nombre = '') {
   return nombre
@@ -31,6 +34,14 @@ export default function ProveedorDetail() {
   const [confirmando, setConfirmando] = useState(false);
   const [eliminando, setEliminando] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+
+  usePageMeta({
+    title: proveedor?.nombreEmpresa ?? 'Ficha del proveedor',
+    description: proveedor
+      ? `Datos de contacto de ${proveedor.nombreEmpresa}, proveedor de ${proveedor.giro} en ${proveedor.municipio}.`
+      : 'Consulta los datos de contacto del proveedor escolar.',
+    ogType: 'article',
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -103,16 +114,18 @@ export default function ProveedorDetail() {
           <Link to="/proveedores" className="back-link">
             ← Volver al listado
           </Link>
-          <div className="empty-state">
-            <span className="empty-state__icon" aria-hidden="true">
-              🔍
-            </span>
-            <h1>Proveedor no encontrado</h1>
+          <EmptyState
+            icon="🔍"
+            title="Proveedor no encontrado"
+            titleAs="h1"
+            action={
+              <ButtonLink to="/proveedores" size="small">
+                Ver todos los proveedores
+              </ButtonLink>
+            }
+          >
             <p>El proveedor que buscas no existe o fue eliminado del catálogo.</p>
-            <Link to="/proveedores" className="btn btn--primary btn--small">
-              Ver todos los proveedores
-            </Link>
-          </div>
+          </EmptyState>
         </div>
       </div>
     );
@@ -125,15 +138,17 @@ export default function ProveedorDetail() {
           <Link to="/proveedores" className="back-link">
             ← Volver al listado
           </Link>
-          <div className="alert alert--error" role="alert">
-            <div>
-              <strong>No se pudo cargar la ficha</strong>
-              <p>{error}</p>
-            </div>
-            <button type="button" className="btn btn--ghost btn--small" onClick={reintentar}>
-              Reintentar
-            </button>
-          </div>
+          <Alert
+            tone="error"
+            title="No se pudo cargar la ficha"
+            action={
+              <Button variant="ghost" size="small" onClick={reintentar}>
+                Reintentar
+              </Button>
+            }
+          >
+            <p>{error}</p>
+          </Alert>
         </div>
       </div>
     );
@@ -155,9 +170,8 @@ export default function ProveedorDetail() {
   } = proveedor;
 
   const puedeEditar = Boolean(user) && (isAdmin || (creadoPor && creadoPor === user._id));
-  const actualizado = updatedAt
-    ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(new Date(updatedAt))
-    : '';
+  const actualizado = formatearFecha(updatedAt);
+  const whatsapp = enlaceWhatsApp(telefono);
 
   return (
     <div className="page">
@@ -166,7 +180,7 @@ export default function ProveedorDetail() {
           ← Volver al listado
         </Link>
 
-        <article className="card detail-card">
+        <Card as="article" className="detail-card">
           <header className="detail-card__header">
             <span className="avatar avatar--lg" aria-hidden="true">
               {inicialesDe(nombreEmpresa) || GIRO_ICONS[giro] || '🏫'}
@@ -200,7 +214,7 @@ export default function ProveedorDetail() {
             <div>
               <dt>Teléfono</dt>
               <dd>
-                <a href={`tel:${telefono}`}>{telefono}</a>
+                <a href={`tel:${soloDigitos(telefono)}`}>{formatearTelefono(telefono)}</a>
               </dd>
             </div>
             <div>
@@ -218,35 +232,48 @@ export default function ProveedorDetail() {
           {actualizado ? <p className="muted">Última actualización: {actualizado}</p> : null}
 
           <div className="detail-card__actions">
-            <a href={`tel:${telefono}`} className="btn btn--primary btn--small">
+            <ButtonLink href={`tel:${soloDigitos(telefono)}`} size="small">
               Llamar
-            </a>
-            <a href={`mailto:${emailContacto}`} className="btn btn--ghost btn--small">
+            </ButtonLink>
+            <ButtonLink href={`mailto:${emailContacto}`} variant="ghost" size="small">
               Enviar correo
-            </a>
+            </ButtonLink>
+            {whatsapp ? (
+              <ButtonLink
+                href={whatsapp}
+                variant="ghost"
+                size="small"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir WhatsApp de ${nombreEmpresa}`}
+              >
+                WhatsApp
+              </ButtonLink>
+            ) : null}
             {puedeEditar ? (
-              <Link to={`/proveedores/${id}/editar`} className="btn btn--ghost btn--small">
+              <ButtonLink to={`/proveedores/${id}/editar`} variant="ghost" size="small">
                 Editar
-              </Link>
+              </ButtonLink>
             ) : null}
             {isAdmin ? (
-              <button
-                type="button"
-                className="btn btn--danger btn--small detail-card__delete"
+              <Button
+                variant="danger"
+                size="small"
+                className="detail-card__delete"
                 onClick={() => setConfirmando(true)}
                 disabled={eliminando}
               >
                 {eliminando ? 'Eliminando...' : 'Eliminar proveedor'}
-              </button>
+              </Button>
             ) : null}
           </div>
 
           {deleteError ? (
-            <div className="alert alert--error detail-card__alert" role="alert">
+            <Alert tone="error" className="detail-card__alert">
               <p>{deleteError}</p>
-            </div>
+            </Alert>
           ) : null}
-        </article>
+        </Card>
       </div>
 
       <ConfirmDialog

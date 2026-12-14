@@ -124,6 +124,25 @@ Reglas de aislamiento:
   contenga `e2e`.
 - En CI cada job levanta su propio servicio de MongoDB 8.
 
+## Diseño y accesibilidad
+
+- Tokens en `:root` para color, espaciado (`--space-*`), tipografía, radios,
+  sombras y foco (`--color-focus`).
+- Primitivas en `frontend/src/components/ui/`: `Button`/`ButtonLink`,
+  `FormField`, `Alert`, `Badge`, `Card`, `Modal`, `Pagination` y `EmptyState`.
+  Mantienen las clases CSS existentes para no romper la estética ni las pruebas.
+- `FormField` genera ids con `useId`, asocia la etiqueta con `htmlFor` y enlaza
+  ayuda/error con `aria-describedby`; el error vive en una región `aria-live`.
+- `Modal` atrapa el foco con `Tab`, cierra con `Escape`, bloquea el scroll y
+  devuelve el foco al disparador.
+- La navbar colapsa en un menú móvil con `aria-expanded`, `aria-controls`,
+  cierre con `Escape` y al activar cualquier enlace.
+- `usePageMeta` actualiza título, descripción y Open Graph en cada ruta.
+- `utils/format.js` centraliza `Intl` para fechas y teléfonos, y genera enlaces
+  `tel:`, `mailto:` y `https://wa.me/52…`.
+- Accesibilidad verificada con axe en E2E y una prueba de desbordes horizontales
+  a 360, 768 y 1280 px.
+
 ## Checklist de cierre — Fase 1
 
 - [x] Estructura raíz `backend/` + `frontend/` y `.gitignore`
@@ -141,14 +160,14 @@ Reglas de aislamiento:
 ## Estado actual y siguiente paso
 
 Las fases 1 a 4 están implementadas y verificadas. Del plan de mejora están
-completas las etapas 0 a 3 (base profesional, seguridad, pruebas y CI); la
-siguiente es la etapa 4 (UX/UI y accesibilidad). El despliegue en OCI sigue
-pendiente de autorización.
+completas las etapas 0 a 4 (base profesional, seguridad, pruebas/CI y UX/UI con
+accesibilidad); la siguiente es la etapa 5 (arquitectura y datos). El despliegue
+en OCI sigue pendiente de autorización.
 
 Antes de iniciar una etapa nueva:
 
 1. Confirmar que `/api/health` responda `200`.
-2. Ejecutar `npm run lint`, `npm run format:check`, `npm test` y `npm run build`
-   en la raíz.
+2. Ejecutar `npm run lint`, `npm run format:check`, `npm test`, `npm run test:e2e`
+   y `npm run build` en la raíz.
 3. Revisar el checklist de la etapa correspondiente en el plan de mejora.
 

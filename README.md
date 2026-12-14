@@ -17,6 +17,7 @@ Matamoros.
 | Mejora 1 | Producto: búsqueda, paginación, orden, autoría, toasts y skeletons | ✅ Completada (perfil y panel admin opcionales pendientes) |
 | Mejora 2 | Seguridad: Zod, JWT con issuer/audience, seed protegido y auditoría | ✅ Completada |
 | Mejora 3 | Pruebas: backend, componentes y E2E con Playwright + CI | ✅ Completada |
+| Mejora 4 | UX/UI: sistema de diseño, accesibilidad, menú móvil y metadatos | ✅ Completada |
 
 ## Estructura
 
@@ -37,9 +38,13 @@ catalogo-proveedores-escolares/
 │   └── package.json         # ES Modules ("type": "module")
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
+│   │   ├── components/      # Navbar, tarjetas, diálogos y primitivas visuales
+│   │   │   └── ui/          # Button, FormField, Alert, Modal, Pagination…
+│   │   ├── context/         # Sesión y toasts
+│   │   ├── hooks/           # useAuth, useToast y usePageMeta
+│   │   ├── pages/           # Vistas de la SPA
 │   │   ├── services/api.js  # Cliente HTTP centralizado
+│   │   ├── utils/format.js  # Formatos Intl y enlaces tel:/WhatsApp
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── tests/               # Pruebas de componentes (Vitest + RTL)

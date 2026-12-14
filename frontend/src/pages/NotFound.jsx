@@ -1,6 +1,12 @@
-import { Link } from 'react-router-dom';
+import { ButtonLink } from '../components/ui/index.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 export default function NotFound() {
+  usePageMeta({
+    title: 'Página no encontrada',
+    description: 'La ruta solicitada no existe en el catálogo de proveedores escolares.',
+  });
+
   return (
     <div className="page">
       <div className="container container--narrow">
@@ -12,12 +18,10 @@ export default function NotFound() {
             proveedores escolares.
           </p>
           <div className="not-found__actions">
-            <Link to="/" className="btn btn--primary">
-              Ir al inicio
-            </Link>
-            <Link to="/proveedores" className="btn btn--ghost">
+            <ButtonLink to="/">Ir al inicio</ButtonLink>
+            <ButtonLink to="/proveedores" variant="ghost">
               Ver proveedores
-            </Link>
+            </ButtonLink>
           </div>
         </section>
       </div>

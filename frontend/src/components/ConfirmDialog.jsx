@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Button, Modal } from './ui/index.js';
 
 export default function ConfirmDialog({
   open,
@@ -11,66 +11,24 @@ export default function ConfirmDialog({
   onConfirm,
   onCancel,
 }) {
-  const confirmRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-
-    const elementoPrevio = document.activeElement;
-    confirmRef.current?.focus();
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape' && !busy) {
-        onCancel();
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-
-      if (elementoPrevio instanceof HTMLElement) {
-        elementoPrevio.focus();
-      }
-    };
-  }, [open, busy, onCancel]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="modal-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !busy) {
-          onCancel();
-        }
-      }}
+    <Modal
+      open={open}
+      labelledBy="confirm-dialog-title"
+      describedBy="confirm-dialog-description"
+      onClose={onCancel}
+      busy={busy}
     >
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="confirm-dialog-title"
-        aria-describedby="confirm-dialog-description"
-      >
-        <h2 id="confirm-dialog-title">{title}</h2>
-        <p id="confirm-dialog-description">{description}</p>
-        <div className="modal__actions">
-          <button type="button" className="btn btn--ghost" onClick={onCancel} disabled={busy}>
-            {cancelLabel}
-          </button>
-          <button
-            ref={confirmRef}
-            type="button"
-            className={danger ? 'btn btn--danger' : 'btn btn--primary'}
-            onClick={onConfirm}
-            disabled={busy}
-          >
-            {busy ? 'Procesando...' : confirmLabel}
-          </button>
-        </div>
+      <h2 id="confirm-dialog-title">{title}</h2>
+      <p id="confirm-dialog-description">{description}</p>
+      <div className="modal__actions">
+        <Button variant="ghost" onClick={onCancel} disabled={busy} data-autofocus>
+          {cancelLabel}
+        </Button>
+        <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} disabled={busy}>
+          {busy ? 'Procesando...' : confirmLabel}
+        </Button>
       </div>
-    </div>
+    </Modal>
   );
 }

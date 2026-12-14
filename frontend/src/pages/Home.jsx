@@ -1,7 +1,16 @@
 import { Link } from 'react-router-dom';
+
+import { ButtonLink } from '../components/ui/index.js';
 import { GIRO_DESCRIPTIONS, GIRO_ICONS, GIROS, MUNICIPIOS } from '../constants.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 export default function Home() {
+  usePageMeta({
+    title: 'Directorio escolar de la Comarca Lagunera',
+    description:
+      'Encuentra y contacta proveedores escolares de papelería, uniformes, mobiliario, tecnología, cafetería y mantenimiento en Torreón, Gómez Palacio, Lerdo y Matamoros.',
+  });
+
   return (
     <>
       <section className="hero">
@@ -17,12 +26,10 @@ export default function Home() {
             </p>
 
             <div className="hero__actions">
-              <Link to="/proveedores" className="btn btn--primary">
-                Explorar proveedores
-              </Link>
-              <Link to="/registro" className="btn btn--ghost">
+              <ButtonLink to="/proveedores">Explorar proveedores</ButtonLink>
+              <ButtonLink to="/registro" variant="ghost">
                 Crear una cuenta
-              </Link>
+              </ButtonLink>
             </div>
 
             <dl className="hero__stats">
@@ -133,9 +140,9 @@ export default function Home() {
                 encontrarte y contactarte.
               </p>
             </div>
-            <Link to="/registro" className="btn btn--accent">
+            <ButtonLink to="/registro" variant="accent">
               Registrarme
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </section>

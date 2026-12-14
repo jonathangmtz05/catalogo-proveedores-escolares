@@ -35,6 +35,22 @@
   --shadow-md: 0 14px 34px -18px rgba(16, 40, 31, 0.35);
   --container: 1120px;
 
+  /* Espaciado, tipografía y foco del sistema de diseño. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.6rem;
+  --color-focus: #0b5d56;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -45,6 +61,37 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Foco visible y consistente para toda la navegación con teclado. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--color-brand-dark);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(0);
+}
+
+.app-main:focus {
+  outline: none;
 }
 
 body {
@@ -157,7 +204,7 @@ code {
 }
 
 .eyebrow--light {
-  color: #9fe3d8;
+  color: #eafaf7;
 }
 
 /* ---------- Navbar ---------- */
@@ -225,6 +272,19 @@ code {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.15rem;
+}
+
+.navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.15rem;
+  cursor: pointer;
 }
 
 .nav-link {
@@ -356,6 +416,7 @@ code {
 }
 
 .btn--small {
+  min-height: 40px;
   padding: 0.55rem 0.95rem;
   font-size: 0.86rem;
 }
@@ -728,6 +789,7 @@ code {
 
 .detail-card__meta dd {
   margin-top: 0.15rem;
+  overflow-wrap: anywhere;
 }
 
 .detail-card__actions {
@@ -923,10 +985,16 @@ code {
 
 .modal {
   width: min(460px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   padding: 1.4rem;
   border-radius: var(--radius-md);
   background: #fff;
   box-shadow: var(--shadow-md);
+}
+
+.modal:focus {
+  outline: none;
 }
 
 .modal h2 {
@@ -992,7 +1060,8 @@ code {
   min-width: 0;
 }
 
-.field > span {
+.field > span,
+.field__label {
   color: var(--color-muted);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1004,6 +1073,7 @@ code {
 .field select,
 .field textarea {
   width: 100%;
+  min-height: 44px;
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -1015,7 +1085,7 @@ code {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: 2px solid rgba(15, 118, 110, 0.35);
+  outline: 3px solid var(--color-focus);
   outline-offset: 1px;
   border-color: var(--color-brand);
 }
@@ -1113,6 +1183,26 @@ code {
   color: #7a1a12;
 }
 
+.alert--info {
+  border-color: #bcd8e8;
+  background: #eaf4fb;
+  color: #123f5a;
+}
+
+.alert--success {
+  border-color: #b7e3c6;
+  background: #e8f8ee;
+  color: #14532d;
+}
+
+.alert__content {
+  min-width: 0;
+}
+
+.alert__content > strong {
+  display: block;
+}
+
 .alert p {
   margin-top: 0.2rem;
   font-size: 0.9rem;
@@ -1186,6 +1276,10 @@ code {
   color: var(--color-danger);
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+.field__error:empty {
+  display: none;
 }
 
 .field__hint {
@@ -1429,14 +1523,38 @@ code {
   }
 
   .navbar__inner {
-    justify-content: center;
+    justify-content: space-between;
   }
 
   .brand__text small {
     display: none;
   }
 
+  .navbar__toggle {
+    display: grid;
+  }
+
   .navbar__nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    padding-block: 0.4rem;
+  }
+
+  .navbar__nav--open {
+    display: flex;
+  }
+
+  .navbar__nav .nav-link,
+  .navbar__nav .btn {
+    width: 100%;
+    padding-block: 0.6rem;
+    justify-content: center;
+  }
+
+  .navbar__user {
     justify-content: center;
   }
 
@@ -1444,7 +1562,12 @@ code {
     align-items: stretch;
   }
 
+  .filters .field {
+    flex-basis: 100%;
+  }
+
   .filters__clear {
+    width: 100%;
     margin-left: 0;
   }
 
@@ -1454,6 +1577,17 @@ code {
 
   .detail-card__delete {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page__header .btn {
+    width: 100%;
   }
 }
 

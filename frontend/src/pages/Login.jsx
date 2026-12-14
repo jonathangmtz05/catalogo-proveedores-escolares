@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 
+import { Alert, Button, FormField } from '../components/ui/index.js';
 import { useAuth } from '../hooks/useAuth.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -16,6 +18,11 @@ export default function Login() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
+
+  usePageMeta({
+    title: 'Iniciar sesión',
+    description: 'Entra a tu cuenta para publicar y administrar proveedores escolares.',
+  });
 
   if (isAuthenticated) {
     return <Navigate to={from} replace />;
@@ -75,44 +82,41 @@ export default function Login() {
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {error ? (
-              <div className="alert alert--error" role="alert">
+              <Alert tone="error">
                 <p>{error}</p>
-              </div>
+              </Alert>
             ) : null}
 
-            <label className="field">
-              <span>Correo electrónico</span>
-              <input
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="usuario@correo.com"
-                aria-invalid={Boolean(fieldErrors.email)}
-              />
-              {fieldErrors.email ? (
-                <small className="field__error">{fieldErrors.email}</small>
-              ) : null}
-            </label>
+            <FormField label="Correo electrónico" error={fieldErrors.email}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="email"
+                  autoComplete="email"
+                  autoFocus
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="usuario@correo.com"
+                />
+              )}
+            </FormField>
 
-            <label className="field">
-              <span>Contraseña</span>
-              <input
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="••••••••"
-                aria-invalid={Boolean(fieldErrors.password)}
-              />
-              {fieldErrors.password ? (
-                <small className="field__error">{fieldErrors.password}</small>
-              ) : null}
-            </label>
+            <FormField label="Contraseña" error={fieldErrors.password}>
+              {(props) => (
+                <input
+                  {...props}
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="••••••••"
+                />
+              )}
+            </FormField>
 
-            <button type="submit" className="btn btn--primary" disabled={enviando}>
+            <Button type="submit" disabled={enviando}>
               {enviando ? 'Entrando...' : 'Entrar'}
-            </button>
+            </Button>
           </form>
 
           <p className="auth-card__switch">

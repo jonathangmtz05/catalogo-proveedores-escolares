@@ -275,30 +275,35 @@ que nunca tocan la base de desarrollo.
 
 **Meta:** que la aplicación se sienta cuidada y accesible.
 
-- [ ] Definir tokens de diseño en `index.css`: color, espaciado, radios,
+- [x] Definir tokens de diseño en `index.css`: color, espaciado, radios,
       sombras y tipografía.
-- [ ] Extraer primitivas reutilizables:
-      `Button`, `Input`, `Select`, `Textarea`, `Alert`, `Badge`, `Card`,
-      `Modal`, `Skeleton`, `EmptyState`, `Pagination`.
-- [ ] Toasts con `role="status"` y `aria-live="polite"`.
-- [ ] Modal de confirmación con foco atrapado y cierre con `Escape`.
-- [ ] Skeletons en listado y ficha.
-- [ ] Menú móvil (hamburguesa) con foco y cierre al navegar.
-- [ ] Revisar 360 px, 768 px y 1280 px.
-- [ ] Accesibilidad:
+- [x] Extraer primitivas reutilizables en `src/components/ui/`:
+      `Button`, `FormField`, `Alert`, `Badge`, `Card`, `Modal`, `Pagination` y
+      `EmptyState`. Los `Skeleton` siguen en `components/Skeletons.jsx`.
+- [x] Toasts con `role="status"` y `aria-live="polite"`.
+- [x] Modal de confirmación con foco atrapado y cierre con `Escape`.
+- [x] Skeletons en listado y ficha.
+- [x] Menú móvil (hamburguesa) con `aria-expanded`, foco y cierre al navegar.
+- [x] Revisar 360 px, 768 px y 1280 px con una prueba de desbordes.
+- [x] Accesibilidad:
       - skip link “Saltar al contenido”;
       - `:focus-visible` visible;
       - errores con `aria-describedby` y `aria-live`;
       - contraste AA;
       - `prefers-reduced-motion`.
-- [ ] Metadatos por ruta (título y descripción) y Open Graph.
-- [ ] Formatear teléfonos y fechas con `Intl` (`es-MX`).
-- [ ] Enlace de WhatsApp opcional (`https://wa.me/52...`).
-- [ ] Revisar ortografía y consistencia de todo el texto.
+- [x] Metadatos por ruta (título y descripción) y Open Graph.
+- [x] Formatear teléfonos y fechas con `Intl` (`es-MX`).
+- [x] Enlace de WhatsApp (`https://wa.me/52...`) en la ficha.
+- [x] Revisar ortografía y consistencia de todo el texto.
 
 **Criterio de aceptación:** axe sin errores críticos; navegación completa con
 teclado; Lighthouse ≥ 90 en accesibilidad y buenas prácticas; capturas móviles
 sin desbordes.
+
+**Resultado:** 8 pruebas de axe sobre las vistas públicas, ficha y menú móvil,
+sin hallazgos graves; 3 pruebas de desbordes a 360, 768 y 1280 px; skip link y
+trampa de foco cubiertos con pruebas de componentes y E2E. Queda pendiente
+registrar la medición de Lighthouse cuando se publique el sitio.
 
 **Esfuerzo:** 1.5–2 días.
 
@@ -582,27 +587,27 @@ Una tarea se considera terminada solo si cumple:
 
 ### Etapa 3 — Calidad
 
-- [ ] Vitest + Supertest
-- [ ] Pruebas de auth
-- [ ] Pruebas de proveedores
-- [ ] Pruebas de permisos
-- [ ] Vitest + RTL
-- [ ] Playwright E2E
-- [ ] GitHub Actions
-- [ ] Cobertura ≥ 75 %
+- [x] Vitest + Supertest
+- [x] Pruebas de auth
+- [x] Pruebas de proveedores
+- [x] Pruebas de permisos
+- [x] Vitest + RTL
+- [x] Playwright E2E
+- [x] GitHub Actions
+- [x] Cobertura ≥ 75 %
 
 ### Etapa 4 — UX
 
-- [ ] Tokens de diseño
-- [ ] Componentes base
-- [ ] Toasts accesibles
-- [ ] Modal accesible
-- [ ] Menú móvil
-- [ ] Skip link
-- [ ] `aria-live` y foco
-- [ ] Metadatos por ruta
-- [ ] Formatos `Intl`
-- [ ] axe y Lighthouse
+- [x] Tokens de diseño
+- [x] Componentes base
+- [x] Toasts accesibles
+- [x] Modal accesible
+- [x] Menú móvil
+- [x] Skip link
+- [x] `aria-live` y foco
+- [x] Metadatos por ruta
+- [x] Formatos `Intl`
+- [x] axe sin errores graves; Lighthouse pendiente al publicar
 
 ### Etapa 5 — Arquitectura
 

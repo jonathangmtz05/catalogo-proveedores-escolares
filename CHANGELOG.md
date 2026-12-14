@@ -9,6 +9,17 @@ el versionado [SemVer](https://semver.org/lang/es/).
 
 ### Añadido
 
+- Etapa 4 (UX/UI y accesibilidad):
+  - Sistema de diseño con tokens de color, espaciado, tipografía, radios, sombras
+    y foco, más primitivas reutilizables en `frontend/src/components/ui/`.
+  - Menú móvil con `aria-expanded`, cierre con `Escape` y al navegar; skip link
+    “Saltar al contenido”; foco visible y `prefers-reduced-motion`.
+  - Formularios con errores asociados por `aria-describedby` y anunciados por
+    `aria-live`; diálogo modal con foco atrapado y restauración al disparador.
+  - Título, descripción y Open Graph por ruta; teléfonos y fechas con `Intl`
+    (`es-MX`) y enlace de WhatsApp en la ficha.
+  - E2E de accesibilidad con axe (8 vistas, sin hallazgos graves) y de
+    desbordes a 360, 768 y 1280 px.
 - Etapa 3 (pruebas automatizadas y CI):
   - Vitest + React Testing Library con 35 pruebas de frontend
     (`AuthContext`, `ProtectedRoute`, formularios, filtros y cliente HTTP).
@@ -37,8 +48,9 @@ el versionado [SemVer](https://semver.org/lang/es/).
   - Riesgo de `localStorage` y alternativa con cookies `httpOnly` documentados
     en `docs/PLAN_TECNICO.md`.
 - Confirmación de contraseña en el formulario de registro.
-- 85 pruebas automatizadas del backend (Vitest + Supertest) y 35 del frontend
-  (Vitest + React Testing Library), más 5 flujos E2E con Playwright.
+- 85 pruebas automatizadas del backend (Vitest + Supertest) y 54 del frontend
+  (Vitest + React Testing Library), más 16 flujos E2E con Playwright
+  (5 funcionales, 8 de accesibilidad y 3 de desbordes).
 - Buscador con retraso sincronizado a la URL, orden y paginación (`page`, `limit`, `sort`) en API e interfaz.
 - Propiedad de proveedores (`creadoPor`, `actualizadoPor`): solo el autor o un admin puede editar.
 - Vista y endpoint "Mis proveedores" (`/mis-proveedores`, `GET /api/proveedores/mios`).

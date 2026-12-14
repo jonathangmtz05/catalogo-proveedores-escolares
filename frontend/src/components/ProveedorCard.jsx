@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
 import { GIRO_ICONS } from '../constants.js';
+import { formatearTelefono } from '../utils/format.js';
+import { ButtonLink, Card } from './ui/index.js';
 
 export default function ProveedorCard({ proveedor }) {
   const { _id, nombreEmpresa, giro, municipio, telefono, emailContacto, descripcion } = proveedor;
@@ -12,7 +13,7 @@ export default function ProveedorCard({ proveedor }) {
     .toUpperCase();
 
   return (
-    <article className="card proveedor-card">
+    <Card as="article" className="proveedor-card">
       <div className="proveedor-card__top">
         <span className="avatar" aria-hidden="true">
           {iniciales || GIRO_ICONS[giro] || '🏫'}
@@ -38,7 +39,9 @@ export default function ProveedorCard({ proveedor }) {
       <dl className="proveedor-card__datos">
         <div>
           <dt>Teléfono</dt>
-          <dd>{telefono}</dd>
+          <dd>
+            <a href={`tel:${telefono}`}>{formatearTelefono(telefono)}</a>
+          </dd>
         </div>
         <div>
           <dt>Correo</dt>
@@ -48,9 +51,9 @@ export default function ProveedorCard({ proveedor }) {
         </div>
       </dl>
 
-      <Link to={`/proveedores/${_id}`} className="btn btn--ghost btn--small">
+      <ButtonLink to={`/proveedores/${_id}`} variant="ghost" size="small">
         Ver ficha completa
-      </Link>
-    </article>
+      </ButtonLink>
+    </Card>
   );
 }

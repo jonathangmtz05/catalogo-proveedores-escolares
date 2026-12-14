@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '../hooks/useAuth.js';
+import { Badge, Button } from './ui/index.js';
 
 const navLinkClass = ({ isActive }) => (isActive ? 'nav-link nav-link--active' : 'nav-link');
 
@@ -8,7 +10,30 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const toggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuAbierto) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuAbierto(false);
+        toggleRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [menuAbierto]);
+
+  function cerrarMenu() {
+    setMenuAbierto(false);
+  }
+
   function handleLogout() {
+    cerrarMenu();
     logout();
     navigate('/', { replace: true });
   }
@@ -16,7 +41,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <Link to="/" className="brand" aria-label="Catálogo de Proveedores Escolares">
+        <Link to="/" className="brand">
           <span className="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
               <path
@@ -40,36 +65,56 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="navbar__nav" aria-label="Navegación principal">
-          <NavLink to="/" end className={navLinkClass}>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="navbar__toggle"
+          aria-expanded={menuAbierto}
+          aria-controls="menu-principal"
+          aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
+        >
+          <span aria-hidden="true">{menuAbierto ? '✕' : '☰'}</span>
+        </button>
+
+        <nav
+          id="menu-principal"
+          className={`navbar__nav${menuAbierto ? ' navbar__nav--open' : ''}`}
+          aria-label="Navegación principal"
+        >
+          <NavLink to="/" end className={navLinkClass} onClick={cerrarMenu}>
             Inicio
           </NavLink>
-          <NavLink to="/proveedores" className={navLinkClass}>
+          <NavLink to="/proveedores" className={navLinkClass} onClick={cerrarMenu}>
             Proveedores
           </NavLink>
 
           {isAuthenticated ? (
             <>
-              <NavLink to="/mis-proveedores" className={navLinkClass}>
+              <NavLink to="/mis-proveedores" className={navLinkClass} onClick={cerrarMenu}>
                 Mis proveedores
               </NavLink>
-              <NavLink to="/proveedores/nuevo" className="btn btn--primary btn--small">
+              <NavLink
+                to="/proveedores/nuevo"
+                className="btn btn--primary btn--small"
+                onClick={cerrarMenu}
+              >
                 Agregar
               </NavLink>
               <span className="navbar__user" title={user.email}>
                 {user.nombre}
-                {user.rol === 'admin' ? <span className="badge">admin</span> : null}
+                {user.rol === 'admin' ? <Badge>admin</Badge> : null}
               </span>
-              <button type="button" className="btn btn--ghost btn--small" onClick={handleLogout}>
+              <Button variant="ghost" size="small" onClick={handleLogout}>
                 Salir
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <NavLink to="/login" className={navLinkClass}>
+              <NavLink to="/login" className={navLinkClass} onClick={cerrarMenu}>
                 Ingresar
               </NavLink>
-              <NavLink to="/registro" className="btn btn--primary btn--small">
+              <NavLink to="/registro" className="btn btn--primary btn--small" onClick={cerrarMenu}>
                 Crear cuenta
               </NavLink>
             </>

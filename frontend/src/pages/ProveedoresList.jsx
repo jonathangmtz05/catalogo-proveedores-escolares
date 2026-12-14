@@ -1,24 +1,34 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 
 import ProveedorCard from '../components/ProveedorCard.jsx';
 import { CardsSkeleton } from '../components/Skeletons.jsx';
+import {
+  Alert,
+  Button,
+  ButtonLink,
+  EmptyState,
+  FormField,
+  Pagination,
+} from '../components/ui/index.js';
 import { GIROS, MUNICIPIOS } from '../constants.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { api } from '../services/api.js';
 
 function SelectFilter({ label, value, options, onChange }) {
   return (
-    <label className="field">
-      <span>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">Todos</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </label>
+    <FormField label={label}>
+      {(props) => (
+        <select {...props} value={value} onChange={(event) => onChange(event.target.value)}>
+          <option value="">Todos</option>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      )}
+    </FormField>
   );
 }
 
@@ -30,34 +40,6 @@ const ORDENES = [
 ];
 
 const POR_PAGINA = 12;
-
-function Paginacion({ page, pages, onChange }) {
-  if (pages <= 1) return null;
-
-  return (
-    <nav className="pagination" aria-label="Paginación del listado">
-      <button
-        type="button"
-        className="btn btn--ghost btn--small"
-        onClick={() => onChange(page - 1)}
-        disabled={page <= 1}
-      >
-        ← Anterior
-      </button>
-      <span className="pagination__info" aria-live="polite">
-        Página {page} de {pages}
-      </span>
-      <button
-        type="button"
-        className="btn btn--ghost btn--small"
-        onClick={() => onChange(page + 1)}
-        disabled={page >= pages}
-      >
-        Siguiente →
-      </button>
-    </nav>
-  );
-}
 
 export default function ProveedoresList({ soloMios = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -76,6 +58,13 @@ export default function ProveedoresList({ soloMios = false }) {
   const [intento, setIntento] = useState(0);
 
   const hasFilters = Boolean(giro || municipio || q);
+
+  usePageMeta({
+    title: soloMios ? 'Mis proveedores' : 'Proveedores escolares',
+    description: soloMios
+      ? 'Administra los proveedores escolares que registraste en el catálogo.'
+      : 'Explora y filtra proveedores escolares de Torreón, Gómez Palacio, Lerdo y Matamoros.',
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -168,22 +157,24 @@ export default function ProveedoresList({ soloMios = false }) {
               ? 'Aquí aparecen los proveedores que tú registraste. Puedes editarlos cuando quieras.'
               : 'Busca por nombre o filtra por municipio y giro comercial para encontrar el proveedor que tu escuela necesita.'}
           </p>
-          <Link to="/proveedores/nuevo" className="btn btn--primary btn--small">
+          <ButtonLink to="/proveedores/nuevo" size="small">
             Agregar proveedor
-          </Link>
+          </ButtonLink>
         </header>
 
         <section className="filters" aria-label="Filtros de búsqueda">
-          <label className="field field--search">
-            <span>Buscar</span>
-            <input
-              type="search"
-              value={busqueda}
-              placeholder="Nombre, contacto o descripción"
-              maxLength={80}
-              onChange={(event) => setBusqueda(event.target.value)}
-            />
-          </label>
+          <FormField label="Buscar" className="field--search">
+            {(props) => (
+              <input
+                {...props}
+                type="search"
+                value={busqueda}
+                placeholder="Nombre, contacto o descripción"
+                maxLength={80}
+                onChange={(event) => setBusqueda(event.target.value)}
+              />
+            )}
+          </FormField>
           <SelectFilter
             label="Municipio"
             value={municipio}
@@ -196,24 +187,30 @@ export default function ProveedoresList({ soloMios = false }) {
             options={GIROS}
             onChange={(value) => updateFilter('giro', value)}
           />
-          <label className="field">
-            <span>Ordenar por</span>
-            <select value={sort} onChange={(event) => updateFilter('sort', event.target.value)}>
-              {ORDENES.map((orden) => (
-                <option key={orden.value} value={orden.value}>
-                  {orden.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <FormField label="Ordenar por">
+            {(props) => (
+              <select
+                {...props}
+                value={sort}
+                onChange={(event) => updateFilter('sort', event.target.value)}
+              >
+                {ORDENES.map((orden) => (
+                  <option key={orden.value} value={orden.value}>
+                    {orden.label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </FormField>
           {hasFilters ? (
-            <button
-              type="button"
-              className="btn btn--ghost btn--small filters__clear"
+            <Button
+              variant="ghost"
+              size="small"
+              className="filters__clear"
               onClick={limpiarFiltros}
             >
               Limpiar filtros
-            </button>
+            </Button>
           ) : null}
         </section>
 
@@ -225,20 +222,22 @@ export default function ProveedoresList({ soloMios = false }) {
         ) : null}
 
         {estado === 'error' ? (
-          <div className="alert alert--error" role="alert">
-            <div>
-              <strong>No se pudieron cargar los proveedores</strong>
-              <p>{error}</p>
-            </div>
-            <button type="button" className="btn btn--ghost btn--small" onClick={reintentar}>
-              Reintentar
-            </button>
-          </div>
+          <Alert
+            tone="error"
+            title="No se pudieron cargar los proveedores"
+            action={
+              <Button variant="ghost" size="small" onClick={reintentar}>
+                Reintentar
+              </Button>
+            }
+          >
+            <p>{error}</p>
+          </Alert>
         ) : null}
 
         {estado === 'success' ? (
           <>
-            <div className="results-bar">
+            <div className="results-bar" aria-live="polite">
               <p>
                 <strong>{meta.total}</strong>{' '}
                 {meta.total === 1 ? 'proveedor encontrado' : 'proveedores encontrados'}
@@ -253,18 +252,32 @@ export default function ProveedoresList({ soloMios = false }) {
                     <ProveedorCard key={proveedor._id} proveedor={proveedor} />
                   ))}
                 </div>
-                <Paginacion
+                <Pagination
                   page={page}
                   pages={meta.pages}
                   onChange={(nueva) => updateFilter('page', nueva > 1 ? String(nueva) : '')}
                 />
               </>
             ) : (
-              <div className="empty-state">
-                <span className="empty-state__icon" aria-hidden="true">
-                  🗂️
-                </span>
-                <h2>No se encontraron proveedores</h2>
+              <EmptyState
+                icon="🗂️"
+                title="No se encontraron proveedores"
+                action={
+                  hasFilters ? (
+                    <Button size="small" onClick={limpiarFiltros}>
+                      Ver todos los proveedores
+                    </Button>
+                  ) : (
+                    <ButtonLink
+                      to={soloMios ? '/proveedores/nuevo' : '/'}
+                      variant="ghost"
+                      size="small"
+                    >
+                      {soloMios ? 'Agregar mi primer proveedor' : 'Volver al inicio'}
+                    </ButtonLink>
+                  )
+                }
+              >
                 <p>
                   {hasFilters
                     ? 'Prueba con otra búsqueda, municipio o giro comercial, o limpia los filtros para ver todo.'
@@ -272,23 +285,7 @@ export default function ProveedoresList({ soloMios = false }) {
                       ? 'Todavía no has registrado ningún proveedor.'
                       : 'Todavía no hay proveedores registrados en el catálogo.'}
                 </p>
-                {hasFilters ? (
-                  <button
-                    type="button"
-                    className="btn btn--primary btn--small"
-                    onClick={limpiarFiltros}
-                  >
-                    Ver todos los proveedores
-                  </button>
-                ) : (
-                  <Link
-                    to={soloMios ? '/proveedores/nuevo' : '/'}
-                    className="btn btn--ghost btn--small"
-                  >
-                    {soloMios ? 'Agregar mi primer proveedor' : 'Volver al inicio'}
-                  </Link>
-                )}
-              </div>
+              </EmptyState>
             )}
           </>
         ) : null}
