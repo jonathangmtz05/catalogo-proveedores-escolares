@@ -168,3 +168,6 @@ vite.config.ts.timestamp-*
 
 # Respaldos de base de datos
 backups/
+
+# Logs de PM2/backend en servidor
+backend/logs/

@@ -1,6 +1,6 @@
-# Despliegue en Oracle Cloud Infrastructure (OCI)
+﻿# Despliegue en Oracle Cloud Infrastructure (OCI)
 
-Guía para publicar el catálogo en una instancia Ubuntu con Nginx, PM2 y MongoDB.
+GuÃ­a para publicar el catÃ¡logo en una instancia Ubuntu con Nginx, PM2 y MongoDB.
 
 ## 1. Crear la instancia
 
@@ -9,7 +9,7 @@ Guía para publicar el catálogo en una instancia Ubuntu con Nginx, PM2 y MongoD
 3. En la **Security List / NSG** abre:
    - `22/tcp` solo desde tu IP.
    - `80/tcp` desde `0.0.0.0/0`.
-4. Conéctate:
+4. ConÃ©ctate:
 
 ```bash
 ssh -i llave.key ubuntu@IP_PUBLICA
@@ -37,14 +37,14 @@ sudo systemctl enable --now mongod
 sudo systemctl status mongod --no-pager
 ```
 
-> En Ubuntu 22.04 usa `jammy` en lugar de `noble` en la línea del repositorio.
+> En Ubuntu 22.04 usa `jammy` en lugar de `noble` en la lÃ­nea del repositorio.
 
 ## 3. Clonar el proyecto
 
 ```bash
 sudo mkdir -p /var/www && sudo chown -R $USER:$USER /var/www
 cd /var/www
-git clone -b jonycopia https://github.com/jonathangmtz05/catalogo-proveedores-escolares.git catalogo-proveedores
+git clone -b main https://github.com/jonathangmtz05/catalogo-proveedores-escolares.git catalogo-proveedores
 cd catalogo-proveedores
 ```
 
@@ -56,7 +56,7 @@ cp .env.example .env
 nano .env
 ```
 
-Valores de producción:
+Valores de producciÃ³n:
 
 ```env
 NODE_ENV=production
@@ -64,7 +64,7 @@ PORT=4000
 MONGODB_URI=mongodb://127.0.0.1:27017/proveedores_escolares
 JWT_SECRET=<clave_larga_distinta_a_la_local>
 JWT_EXPIRES_IN=1d
-CORS_ORIGIN=http://IP_PUBLICA
+CORS_ORIGIN=https://TU_DOMINIO  # o http://IP_PUBLICA temporal
 SEED_ADMIN_PASSWORD=<contrasena_admin>
 SEED_USER_PASSWORD=<contrasena_usuario>
 ```
@@ -85,7 +85,9 @@ npm run seed
 Arranca con PM2:
 
 ```bash
-pm2 start src/server.js --name api-proveedores
+cd /var/www/catalogo-proveedores
+pmkdir -p backend/logs
+pm2 start ecosystem.config.cjs --update-env
 pm2 save
 pm2 startup
 # ejecuta el comando que imprima pm2 startup
@@ -103,7 +105,8 @@ Debe responder `200` con `"db":"connected"`.
 
 ```bash
 cd /var/www/catalogo-proveedores/frontend
-printf 'VITE_API_URL=/api\n' > .env.production
+cp ../deploy/.env.frontend.production.example .env.production
+# Ajustar VITE_API_URL=/api (recomendado con Nginx)
 npm ci
 npm run build
 ```
@@ -150,7 +153,7 @@ sudo systemctl reload nginx
 
 Abre `http://IP_PUBLICA` en el navegador.
 
-## 7. Actualizar una nueva versión
+## 7. Actualizar una nueva versiÃ³n
 
 ```bash
 cd /var/www/catalogo-proveedores
@@ -166,15 +169,15 @@ sudo systemctl reload nginx
 - [ ] `curl http://IP_PUBLICA/api/health` responde `200`.
 - [ ] La SPA carga en `http://IP_PUBLICA`.
 - [ ] Recargar una ruta como `/proveedores` no da 404.
-- [ ] Login, alta, edición y eliminación funcionan desde incógnito.
+- [ ] Login, alta, ediciÃ³n y eliminaciÃ³n funcionan desde incÃ³gnito.
 - [ ] Usuario normal recibe `403` al intentar borrar por API.
 - [ ] `pm2 status` muestra `api-proveedores` en `online`.
-- [ ] `sudo systemctl status mongod` y `nginx` están activos.
+- [ ] `sudo systemctl status mongod` y `nginx` estÃ¡n activos.
 - [ ] Tras reiniciar la instancia, todo vuelve a arrancar solo.
 
 ## 9. Problemas comunes
 
-| Síntoma | Solución |
+| SÃ­ntoma | SoluciÃ³n |
 | --- | --- |
 | `502 Bad Gateway` en `/api` | `pm2 status` y `pm2 logs api-proveedores` |
 | `404` al recargar una ruta | Falta `try_files $uri /index.html;` |
@@ -182,3 +185,4 @@ sudo systemctl reload nginx
 | CORS bloqueado | Ajusta `CORS_ORIGIN` a `http://IP_PUBLICA` y reinicia PM2 |
 | Cambios no visibles | Recompila el frontend y recarga Nginx |
 | No conecta por SSH | Revisa la Security List y la llave usada |
+

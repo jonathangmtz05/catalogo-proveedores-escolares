@@ -125,6 +125,11 @@ Crea 10 proveedores y dos cuentas de prueba:
 
 ## Variables de entorno
 
+### Despliegue / operación
+
+- deploy/README.md: guía de operación en OCI (Nginx/PM2/HTTPS/backups/logs).
+- deploy/redeploy.sh: actualización en servidor (pull + build + restart).
+- deploy/backup-mongodb.sh: respaldo mongodump con retención.
 ### Backend
 
 | Variable | Ejemplo | DescripciÃ³n |
@@ -195,6 +200,11 @@ Oracle Cloud Infrastructure estÃ¡ en `docs/DESPLIEGUE_OCI.md`.
 - `npm run test:coverage`: ambas suites con reporte de cobertura
 - `npm run test:e2e`: flujos E2E con Playwright
 
+### Despliegue / operación
+
+- deploy/README.md: guía de operación en OCI (Nginx/PM2/HTTPS/backups/logs).
+- deploy/redeploy.sh: actualización en servidor (pull + build + restart).
+- deploy/backup-mongodb.sh: respaldo mongodump con retención.
 ### Backend
 
 - `npm run dev`: servidor con recarga automÃ¡tica (nodemon)
@@ -250,6 +260,11 @@ Crea 10 proveedores y dos cuentas de prueba:
 
 ## Variables de entorno
 
+### Despliegue / operación
+
+- deploy/README.md: guía de operación en OCI (Nginx/PM2/HTTPS/backups/logs).
+- deploy/redeploy.sh: actualización en servidor (pull + build + restart).
+- deploy/backup-mongodb.sh: respaldo mongodump con retención.
 ### Backend
 
 | Variable | Ejemplo | DescripciÃ³n |
@@ -319,6 +334,11 @@ Oracle Cloud Infrastructure estÃ¡ en `docs/DESPLIEGUE_OCI.md`.
 - `npm run test:coverage`: ambas suites con reporte de cobertura
 - `npm run test:e2e`: flujos E2E con Playwright
 
+### Despliegue / operación
+
+- deploy/README.md: guía de operación en OCI (Nginx/PM2/HTTPS/backups/logs).
+- deploy/redeploy.sh: actualización en servidor (pull + build + restart).
+- deploy/backup-mongodb.sh: respaldo mongodump con retención.
 ### Backend
 
 - `npm run dev`: servidor con recarga automÃ¡tica (nodemon)
@@ -355,4 +375,5 @@ en el puerto 5174. Nada de esto toca la base de desarrollo.
 
 Las convenciones de ramas, commits y calidad estÃ¡n en
 [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
 
