@@ -366,7 +366,7 @@ solo; SSL Labs â‰¥ A.
 
 **Meta:** que cualquier persona entienda, ejecute y evalÃºe el proyecto sin ayuda.
 
-- [ ] README final con:
+- [x] README final con (base):
       - badges (build, licencia, Node);
       - integrantes y tabla de aportaciones;
       - capturas o GIF de las vistas principales;
@@ -379,9 +379,9 @@ solo; SSL Labs â‰¥ A.
       - despliegue y redeploy;
       - soluciÃ³n de problemas;
       - licencia.
-- [ ] `docs/MANUAL_USUARIO.md`: buscar, filtrar, registrarse, publicar y editar.
-- [ ] `docs/MANUAL_ADMIN.md`: borrar proveedores, moderar y administrar usuarios.
-- [ ] `docs/DEMO.md`: guion cronometrado de menos de 5 minutos con datos exactos
+- [x] `docs/MANUAL_USUARIO.md`: buscar, filtrar, registrarse, publicar y editar.
+- [x] `docs/MANUAL_ADMIN.md`: borrar proveedores, moderar y administrar usuarios.
+- [x] `docs/DEMO.md`: guion cronometrado de menos de 5 minutos con datos exactos
       y plan B si falla internet.
 - [ ] Video de respaldo de la demo.
 - [ ] Esquema de diapositivas: problema, usuarios, soluciÃ³n, arquitectura,
@@ -658,4 +658,5 @@ Una tarea se considera terminada solo si cumple:
 | Tiempo de arranque desde cero | Manual | < 10 min con README |
 | Hallazgos `npm audit` altos | Sin medir | 0 |
 | URL pÃºblica | Ninguna | HTTPS estable |
+
 
