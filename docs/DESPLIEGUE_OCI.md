@@ -86,7 +86,7 @@ Arranca con PM2:
 
 ```bash
 cd /var/www/catalogo-proveedores
-pmkdir -p backend/logs
+mkdir -p backend/logs
 pm2 start ecosystem.config.cjs --update-env
 pm2 save
 pm2 startup
@@ -185,4 +185,5 @@ sudo systemctl reload nginx
 | CORS bloqueado | Ajusta `CORS_ORIGIN` a `http://IP_PUBLICA` y reinicia PM2 |
 | Cambios no visibles | Recompila el frontend y recarga Nginx |
 | No conecta por SSH | Revisa la Security List y la llave usada |
+
 
