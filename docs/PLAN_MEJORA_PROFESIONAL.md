@@ -383,7 +383,7 @@ solo; SSL Labs â‰¥ A.
 - [x] `docs/MANUAL_ADMIN.md`: borrar proveedores, moderar y administrar usuarios.
 - [x] `docs/DEMO.md`: guion cronometrado de menos de 5 minutos con datos exactos
       y plan B si falla internet.
-- [ ] Video de respaldo de la demo.
+- [ ] Video de respaldo de la demo (manual).
 - [ ] Esquema de diapositivas: problema, usuarios, soluciÃ³n, arquitectura,
       demo, seguridad, despliegue, aprendizajes.
 - [ ] AuditorÃ­a final:
@@ -658,5 +658,6 @@ Una tarea se considera terminada solo si cumple:
 | Tiempo de arranque desde cero | Manual | < 10 min con README |
 | Hallazgos `npm audit` altos | Sin medir | 0 |
 | URL pÃºblica | Ninguna | HTTPS estable |
+
 
 
