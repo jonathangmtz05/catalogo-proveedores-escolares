@@ -8,6 +8,10 @@ el versionado [SemVer](https://semver.org/lang/es/).
 ## [Unreleased]
 
 
+- Etapa 6 (despliegue y operación, entregables en repo):
+  - deploy/ con Nginx, PM2 (ecosystem.config.cjs), envs de producción y guía operativa.
+  - Scripts deploy/backup-mongodb.sh (retención) y deploy/redeploy.sh.
+  - Guía OCI actualizada para usar archivos versionados; pendientes acciones en servidor (HTTPS/dominio, cron, monitoreo, reinicio).
 - Etapa 5 (arquitectura y datos):
   - Catálogos compartidos en `shared/catalogo.js` consumidos por backend y frontend.
   - Capa `services/proveedoresService.js` con listados `.lean()` + proyección y controladores HTTP delgados.
@@ -84,4 +88,5 @@ el versionado [SemVer](https://semver.org/lang/es/).
 - Listado, ficha, alta y ediciÃ³n de proveedores.
 - Seed idempotente con 10 proveedores y 2 usuarios de demostraciÃ³n.
 - DocumentaciÃ³n: README, plan tÃ©cnico, plan por fases, `api.http` y guÃ­a OCI.
+
 
