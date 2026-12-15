@@ -33,7 +33,7 @@ jobs:
       - run: npm run test:coverage
       - name: Publicar cobertura del backend
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cobertura-backend
           path: backend/coverage
@@ -60,7 +60,7 @@ jobs:
       - run: npm run build
       - name: Publicar cobertura del frontend
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cobertura-frontend
           path: frontend/coverage
@@ -99,7 +99,7 @@ jobs:
         run: npm run test:e2e
       - name: Publicar reporte de Playwright
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reporte-playwright
           path: frontend/playwright-report
