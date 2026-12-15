@@ -171,3 +171,7 @@ backups/
 
 # Logs de PM2/backend en servidor
 backend/logs/
+
+# Documentos internos (no publicar sin autorización)
+docs/*.pdf
+Plan de Trabajo*.pdf
