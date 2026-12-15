@@ -8,9 +8,9 @@ Proyecto 18 del curso **Desarrollo Web Fullstack I**. Aplicación MERN para busc
 
 ## Estado
 
-- Etapas 0-6 implementadas (6 en repo; pasos finales de infra OCI pendientes) (base, producto, seguridad, pruebas/CI, UX/UI, arquitectura/datos).
-- Etapa 6: entregables de despliegue/operación versionados en `deploy/` (aplicación en OCI/HTTPS queda como paso de infraestructura).
-- Etapa 7: documentación de cierre (README, manuales y guion de demo).
+- Etapas 0-6 implementadas en código (base, producto, seguridad, pruebas/CI, UX/UI y arquitectura/datos).
+- Etapa 6: entregables de despliegue/operación versionados en `deploy/` (aplicación final en OCI/HTTPS queda como paso de infraestructura).
+- Etapa 7: documentación de cierre preparada (README, manuales y guion de demo). Pendientes manuales: capturas/GIF, video, diapositivas y tag `v1.0.0`.
 
 ## Funcionalidades
 
