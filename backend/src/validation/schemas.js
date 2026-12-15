@@ -1,6 +1,13 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 
-import { GIROS, MUNICIPIOS } from '../models/Proveedor.js';
+import {
+  GIROS,
+  MUNICIPIOS,
+  ORDENES_PROVEEDORES,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  TELEFONO_REGEX,
+} from '../../../shared/catalogo.js';
 
 /**
  * Esquemas Zod compartidos por las rutas de la API. Son la única puerta de
@@ -16,8 +23,8 @@ const email = (mensajeRequerido, mensajeFormato) =>
 
 const password = z
   .string({ error: 'La contraseña es obligatoria' })
-  .min(8, 'La contraseña debe tener al menos 8 caracteres')
-  .max(72, 'La contraseña no puede exceder 72 caracteres')
+  .min(PASSWORD_MIN, `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres`)
+  .max(PASSWORD_MAX, `La contraseña no puede exceder ${PASSWORD_MAX} caracteres`)
   .regex(/[A-Za-z]/, 'La contraseña debe incluir al menos una letra')
   .regex(/\d/, 'La contraseña debe incluir al menos un número');
 
@@ -56,7 +63,7 @@ export const loginSchema = z.object({
   password: z
     .string({ error: 'La contraseña es obligatoria' })
     .min(1, 'La contraseña es obligatoria')
-    .max(72, 'La contraseña no puede exceder 72 caracteres'),
+    .max(PASSWORD_MAX, `La contraseña no puede exceder ${PASSWORD_MAX} caracteres`),
 });
 
 export const cambiarPasswordSchema = z
@@ -64,7 +71,7 @@ export const cambiarPasswordSchema = z
     passwordActual: z
       .string({ error: 'La contraseña actual es obligatoria' })
       .min(1, 'La contraseña actual es obligatoria')
-      .max(72, 'La contraseña actual no puede exceder 72 caracteres'),
+      .max(PASSWORD_MAX, `La contraseña actual no puede exceder ${PASSWORD_MAX} caracteres`),
     passwordNueva: password,
   })
   .refine((datos) => datos.passwordActual !== datos.passwordNueva, {
@@ -92,7 +99,7 @@ const camposProveedor = {
   telefono: z
     .string({ error: 'El teléfono es obligatorio' })
     .trim()
-    .regex(/^\d{10}$/, 'El teléfono debe tener exactamente 10 dígitos'),
+    .regex(TELEFONO_REGEX, 'El teléfono debe tener exactamente 10 dígitos'),
   emailContacto: email(
     'El correo de contacto es obligatorio',
     'El correo de contacto no tiene un formato válido'
@@ -136,8 +143,8 @@ export const filtrosSchema = z.object({
       .max(80, 'La búsqueda no puede exceder 80 caracteres')
   ),
   sort: opcional(
-    z.enum(['nombre', '-nombre', 'recientes', 'antiguos'], {
-      error: 'Orden inválido. Valores permitidos: nombre, -nombre, recientes, antiguos',
+    z.enum(ORDENES_PROVEEDORES, {
+      error: `Orden inválido. Valores permitidos: ${ORDENES_PROVEEDORES.join(', ')}`,
     })
   ),
   page: enteroDeQuery('page', Infinity, 1),

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 
 import { Alert, Button, FormField } from '../components/ui/index.js';
+import { EMAIL_REGEX } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Login() {
   const { iniciarSesion, isAuthenticated } = useAuth();

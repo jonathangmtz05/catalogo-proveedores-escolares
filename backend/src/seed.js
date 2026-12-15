@@ -1,13 +1,16 @@
-import bcrypt from 'bcryptjs';
+﻿import bcrypt from 'bcryptjs';
+import mongoose from 'mongoose';
+import { pathToFileURL } from 'node:url';
 
 import { connectDB, disconnectDB } from './config/db.js';
+import { env } from './config/env.js';
 import { validarEntornoSeed } from './config/seedGuard.js';
 import Proveedor from './models/Proveedor.js';
 import User from './models/User.js';
 
 const BCRYPT_ROUNDS = 12;
 
-const USUARIOS = [
+export const USUARIOS_BASE = [
   {
     nombre: 'Administrador La Laguna',
     email: process.env.SEED_ADMIN_EMAIL ?? 'admin@lalaguna.mx',
@@ -22,7 +25,7 @@ const USUARIOS = [
   },
 ];
 
-const PROVEEDORES = [
+export const PROVEEDORES_DEMO = [
   {
     nombreEmpresa: 'Papelería La Laguna',
     giro: 'Papelería',
@@ -125,10 +128,24 @@ const PROVEEDORES = [
   },
 ];
 
-async function sembrarUsuarios() {
+function opcionesDesdeArgs(argv = process.argv.slice(2)) {
+  const quiereBase = argv.includes('--base');
+  const quiereDemo = argv.includes('--demo');
+  const quiereReset = argv.includes('--reset');
+  const ninguno = !quiereBase && !quiereDemo && !quiereReset;
+
+  return {
+    base: true, // idempotente y la demo depende de usuarios base
+    demo: quiereDemo || ninguno || quiereReset,
+    reset: quiereReset,
+    soloBase: quiereBase && !quiereDemo && !quiereReset,
+  };
+}
+
+export async function sembrarUsuarios() {
   console.log('\nUsuarios:');
 
-  for (const datos of USUARIOS) {
+  for (const datos of USUARIOS_BASE) {
     const existente = await User.findOne({ email: datos.email });
 
     if (existente) {
@@ -148,12 +165,12 @@ async function sembrarUsuarios() {
   }
 }
 
-async function sembrarProveedores() {
-  console.log('\nProveedores:');
+export async function sembrarProveedoresDemo() {
+  console.log('\nProveedores (demo):');
 
   const admin = await User.findOne({ rol: 'admin' });
 
-  for (const datos of PROVEEDORES) {
+  for (const datos of PROVEEDORES_DEMO) {
     const existente = await Proveedor.findOne({ nombreEmpresa: datos.nombreEmpresa });
 
     if (existente) {
@@ -172,18 +189,37 @@ async function sembrarProveedores() {
   }
 }
 
-async function main() {
+export async function limpiarDatosDemo() {
+  const empresas = PROVEEDORES_DEMO.map((proveedor) => proveedor.nombreEmpresa);
+  const resultado = await Proveedor.deleteMany({ nombreEmpresa: { $in: empresas } });
+  console.log(`\nProveedores demo eliminados: ${resultado.deletedCount}`);
+}
+
+export async function ejecutarSeed(argv = process.argv.slice(2)) {
+  const opciones = opcionesDesdeArgs(argv);
+
   validarEntornoSeed({
-    adminPassword: USUARIOS[0].password,
-    userPassword: USUARIOS[1].password,
+    adminPassword: USUARIOS_BASE[0].password,
+    userPassword: USUARIOS_BASE[1].password,
   });
 
-  console.log('Sembrando datos de demostración...');
+  const modo = opciones.soloBase ? 'base' : opciones.reset ? 'reset + demo' : 'base + demo';
+  console.log(`Sembrando datos (${modo})...`);
+  console.log(`[seed] Entorno: ${env.nodeEnv}`);
 
   await connectDB();
 
-  await sembrarUsuarios();
-  await sembrarProveedores();
+  if (opciones.reset) {
+    await limpiarDatosDemo();
+  }
+
+  if (opciones.base) {
+    await sembrarUsuarios();
+  }
+
+  if (opciones.demo) {
+    await sembrarProveedoresDemo();
+  }
 
   const totalProveedores = await Proveedor.countDocuments();
   const totalUsuarios = await User.countDocuments();
@@ -192,17 +228,25 @@ async function main() {
   console.log(`  Proveedores en la base: ${totalProveedores}`);
   console.log(`  Usuarios en la base: ${totalUsuarios}`);
   console.log('\nCredenciales de demostración:');
-  for (const usuario of USUARIOS) {
+  for (const usuario of USUARIOS_BASE) {
     console.log(`  ${usuario.rol.padEnd(8)} ${usuario.email} / ${usuario.password}`);
   }
   console.log('\nCambia estas contraseñas antes de publicar el proyecto.\n');
 }
 
-main()
-  .catch((error) => {
-    console.error('\nError al sembrar datos:', error.message);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await disconnectDB();
-  });
+const ejecutadoDirectamente =
+  process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
+
+if (ejecutadoDirectamente) {
+  ejecutarSeed()
+    .catch((error) => {
+      console.error('\nError al sembrar datos:', error.message);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await disconnectDB();
+      if (mongoose.connection.readyState !== 0) {
+        await mongoose.disconnect();
+      }
+    });
+}

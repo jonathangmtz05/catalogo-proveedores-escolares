@@ -3,14 +3,11 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import { DetailSkeleton } from '../components/Skeletons.jsx';
 import { Alert, Button, ButtonLink, FormField } from '../components/ui/index.js';
-import { GIROS, MUNICIPIOS } from '../constants.js';
+import { EMAIL_REGEX, GIROS, MUNICIPIOS, TELEFONO_REGEX } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useToast } from '../hooks/useToast.js';
 import { api } from '../services/api.js';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TELEFONO_REGEX = /^\d{10}$/;
 
 const CAMPOS_INICIALES = {
   nombreEmpresa: '',

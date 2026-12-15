@@ -1,18 +1,8 @@
 import mongoose from 'mongoose';
 
-export const GIROS = [
-  'Papelería',
-  'Uniformes',
-  'Mobiliario',
-  'Equipo de Cómputo',
-  'Cafetería',
-  'Mantenimiento',
-];
+import { EMAIL_REGEX, GIROS, MUNICIPIOS, TELEFONO_REGEX } from '../../../shared/catalogo.js';
 
-export const MUNICIPIOS = ['Torreón', 'Gómez Palacio', 'Lerdo', 'Matamoros'];
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TELEFONO_REGEX = /^\d{10}$/;
+export { GIROS, MUNICIPIOS };
 
 const ProveedorSchema = new mongoose.Schema(
   {
@@ -95,6 +85,15 @@ ProveedorSchema.index({ createdAt: -1 });
 ProveedorSchema.index(
   { nombreEmpresa: 1, municipio: 1 },
   { unique: true, collation: { locale: 'es', strength: 2 } }
+);
+// Búsqueda por texto (complementa el filtro por regex usado en listados).
+ProveedorSchema.index(
+  { nombreEmpresa: 'text', descripcion: 'text', nombreContacto: 'text' },
+  {
+    default_language: 'spanish',
+    weights: { nombreEmpresa: 5, nombreContacto: 2, descripcion: 1 },
+    name: 'proveedor_texto',
+  }
 );
 
 export default mongoose.model('Proveedor', ProveedorSchema);

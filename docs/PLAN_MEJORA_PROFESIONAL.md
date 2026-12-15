@@ -313,19 +313,19 @@ registrar la medición de Lighthouse cuando se publique el sitio.
 
 **Meta:** que el código y la base soporten el crecimiento sin reescrituras.
 
-- [ ] Mover `GIROS`, `MUNICIPIOS`, `ROLES`, `EMAIL_REGEX` y
+- [x] Mover `GIROS`, `MUNICIPIOS`, `ROLES`, `EMAIL_REGEX` y
       `TELEFONO_REGEX` a `shared/` (o generarlos desde un solo archivo).
-- [ ] Separar controladores de servicios (`services/proveedoresService.js`).
-- [ ] Usar `.lean()` y proyecciones en listados.
-- [ ] Índices:
+- [x] Separar controladores de servicios (`services/proveedoresService.js`).
+- [x] Usar `.lean()` y proyecciones en listados.
+- [x] Índices:
       - texto en `nombreEmpresa`, `descripcion` y `nombreContacto`;
       - `{ municipio: 1, giro: 1 }` (ya existe);
       - `{ creadoPor: 1 }` y `{ createdAt: -1 }`.
-- [ ] Seed con modos `--demo` y `--reset`; datos base separados de datos demo.
-- [ ] Script `npm run backup` con `mongodump` y `npm run restore`.
-- [ ] Documento `docs/ARQUITECTURA.md` con diagrama Mermaid y flujo de datos.
-- [ ] OpenAPI 3.1 + Swagger UI en `/api/docs` (protegido o solo en desarrollo).
-- [ ] Logs con `pino` y `request-id`; Sentry opcional.
+- [x] Seed con modos `--demo` y `--reset`; datos base separados de datos demo.
+- [x] Script `npm run backup` con `mongodump` y `npm run restore`.
+- [x] Documento `docs/ARQUITECTURA.md` con diagrama Mermaid y flujo de datos.
+- [x] OpenAPI 3.1 + Swagger UI en `/api/docs` (deshabilitado en producción salvo `EXPOSE_DOCS=true`).
+- [x] Logs con `pino` y `request-id` (Sentry opcional, pendiente).
 
 **Criterio de aceptación:** `EXPLAIN` del listado usa índice; Swagger documenta
 todos los endpoints; un respaldo se restaura en una base temporal sin errores.
@@ -611,15 +611,15 @@ Una tarea se considera terminada solo si cumple:
 
 ### Etapa 5 — Arquitectura
 
-- [ ] Catálogos compartidos
-- [ ] Servicios
+- [x] 
+- [x] Servicios
 - [ ] `.lean()` y proyecciones
 - [ ] Índices
 - [ ] Seed con modos
-- [ ] Backup/restore
-- [ ] OpenAPI + Swagger
-- [ ] Diagrama de arquitectura
-- [ ] Logs estructurados
+- [x] Backup/restore
+- [x] OpenAPI + Swagger
+- [x] Diagrama de arquitectura
+- [x] Logs estructurados
 
 ### Etapa 6 — Operación
 

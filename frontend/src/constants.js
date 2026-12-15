@@ -1,13 +1,13 @@
-export const GIROS = [
-  'Papelería',
-  'Uniformes',
-  'Mobiliario',
-  'Equipo de Cómputo',
-  'Cafetería',
-  'Mantenimiento',
-];
-
-export const MUNICIPIOS = ['Torreón', 'Gómez Palacio', 'Lerdo', 'Matamoros'];
+export {
+  GIROS,
+  MUNICIPIOS,
+  ROLES,
+  EMAIL_REGEX,
+  TELEFONO_REGEX,
+  ORDENES_PROVEEDORES,
+  PASSWORD_MIN,
+  PASSWORD_MAX,
+} from '@shared/catalogo.js';
 
 export const GIRO_ICONS = {
   Papelería: '✏️',

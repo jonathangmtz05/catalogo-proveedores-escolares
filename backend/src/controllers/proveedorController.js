@@ -1,6 +1,12 @@
-import Proveedor from '../models/Proveedor.js';
-
-const CAMPOS_BUSQUEDA = ['nombreEmpresa', 'nombreContacto', 'descripcion'];
+﻿import {
+  actualizarProveedor as actualizarProveedorServicio,
+  buscarProveedorDocumento,
+  crearProveedor as crearProveedorServicio,
+  eliminarProveedorPorId,
+  listarProveedores,
+  obtenerProveedorPorId as obtenerProveedorPorIdServicio,
+  puedeModificar,
+} from '../services/proveedoresService.js';
 
 function errorHttp(statusCode, message, errors) {
   const error = new Error(message);
@@ -9,103 +15,27 @@ function errorHttp(statusCode, message, errors) {
   return error;
 }
 
-function escaparRegex(texto) {
-  return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-const CAMPOS_EDITABLES = [
-  'nombreEmpresa',
-  'giro',
-  'municipio',
-  'nombreContacto',
-  'telefono',
-  'emailContacto',
-  'direccion',
-  'descripcion',
-];
-
-const ORDENES = {
-  nombre: { nombreEmpresa: 1 },
-  '-nombre': { nombreEmpresa: -1 },
-  recientes: { createdAt: -1 },
-  antiguos: { createdAt: 1 },
-};
-
-/**
- * Copia solo los campos permitidos del body. Evita que el cliente fije
- * `creadoPor`, `_id` u otros campos internos (mass assignment).
- */
-function datosPermitidos(body = {}) {
-  const datos = {};
-  for (const campo of CAMPOS_EDITABLES) {
-    if (body[campo] !== undefined) datos[campo] = body[campo];
-  }
-  return datos;
-}
-
-function puedeModificar(usuario, proveedor) {
-  if (usuario.rol === 'admin') return true;
-  return Boolean(proveedor.creadoPor) && String(proveedor.creadoPor) === String(usuario._id);
-}
-
-/**
- * Ejecuta el listado con los valores ya validados por `filtrosSchema`.
- */
-async function listar(res, consulta, filtroBase) {
-  const { municipio, giro, q, sort = 'nombre', page, limit } = consulta;
-  const filtro = { ...filtroBase };
-
-  if (municipio) filtro.municipio = municipio;
-  if (giro) filtro.giro = giro;
-
-  if (q) {
-    const regex = new RegExp(escaparRegex(q), 'i');
-    filtro.$or = CAMPOS_BUSQUEDA.map((campo) => ({ [campo]: regex }));
-  }
-
-  const orden = ORDENES[sort];
-
-  const [total, proveedores] = await Promise.all([
-    Proveedor.countDocuments(filtro),
-    Proveedor.find(filtro)
-      .sort(orden)
-      .collation({ locale: 'es' })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .lean(),
-  ]);
-
-  res.json({
-    success: true,
-    count: proveedores.length,
-    total,
-    page,
-    limit,
-    pages: Math.max(1, Math.ceil(total / limit)),
-    data: proveedores,
-  });
-}
-
 /**
  * GET /api/proveedores?municipio=&giro=&q=&sort=&page=&limit=
  */
 export async function obtenerProveedores(req, res) {
-  await listar(res, req.consulta, {});
+  const resultado = await listarProveedores(req.consulta, {});
+  res.json({ success: true, ...resultado });
 }
 
 /**
  * GET /api/proveedores/mios  (requiere sesión)
- * Mismos filtros y paginación, limitado a los proveedores del usuario.
  */
 export async function obtenerMisProveedores(req, res) {
-  await listar(res, req.consulta, { creadoPor: req.user._id });
+  const resultado = await listarProveedores(req.consulta, { creadoPor: req.user._id });
+  res.json({ success: true, ...resultado });
 }
 
 /**
  * GET /api/proveedores/:id
  */
 export async function obtenerProveedorPorId(req, res) {
-  const proveedor = await Proveedor.findById(req.params.id);
+  const proveedor = await obtenerProveedorPorIdServicio(req.params.id);
 
   if (!proveedor) {
     return res.status(404).json({
@@ -121,12 +51,7 @@ export async function obtenerProveedorPorId(req, res) {
  * POST /api/proveedores
  */
 export async function crearProveedor(req, res) {
-  const proveedor = await Proveedor.create({
-    ...datosPermitidos(req.body),
-    creadoPor: req.user._id,
-    actualizadoPor: req.user._id,
-  });
-
+  const proveedor = await crearProveedorServicio(req.body, req.user._id);
   res.status(201).json({ success: true, data: proveedor });
 }
 
@@ -134,7 +59,7 @@ export async function crearProveedor(req, res) {
  * PUT /api/proveedores/:id
  */
 export async function actualizarProveedor(req, res) {
-  const proveedor = await Proveedor.findById(req.params.id);
+  const proveedor = await buscarProveedorDocumento(req.params.id);
 
   if (!proveedor) {
     return res.status(404).json({
@@ -147,18 +72,15 @@ export async function actualizarProveedor(req, res) {
     throw errorHttp(403, 'Solo el autor del proveedor o un administrador puede editarlo');
   }
 
-  proveedor.set(datosPermitidos(req.body));
-  proveedor.actualizadoPor = req.user._id;
-  await proveedor.save();
-
-  res.json({ success: true, data: proveedor });
+  const actualizado = await actualizarProveedorServicio(proveedor, req.body, req.user._id);
+  res.json({ success: true, data: actualizado });
 }
 
 /**
  * DELETE /api/proveedores/:id
  */
 export async function eliminarProveedor(req, res) {
-  const proveedor = await Proveedor.findByIdAndDelete(req.params.id);
+  const proveedor = await eliminarProveedorPorId(req.params.id);
 
   if (!proveedor) {
     return res.status(404).json({

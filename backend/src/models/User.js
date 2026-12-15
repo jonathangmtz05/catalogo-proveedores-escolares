@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { EMAIL_REGEX, ROLES } from '../../../shared/catalogo.js';
 
-export const ROLES = ['usuario', 'admin'];
+export { ROLES };
 
 const UserSchema = new mongoose.Schema(
   {

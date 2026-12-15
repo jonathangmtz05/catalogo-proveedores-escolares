@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Deja una base limpia y sembrada para las pruebas E2E.
  *
  * Lo ejecuta `frontend/e2e/global-setup.js` con MONGODB_URI apuntando a una base
@@ -6,6 +6,8 @@
  * la base de desarrollo: el nombre debe contener "e2e".
  */
 import mongoose from 'mongoose';
+
+import { ejecutarSeed } from '../src/seed.js';
 
 const uri = process.env.MONGODB_URI ?? '';
 
@@ -20,5 +22,4 @@ await mongoose.connect(uri);
 await mongoose.connection.dropDatabase();
 await mongoose.disconnect();
 
-// Ejecuta el seed normal: crea los usuarios demo y los 10 proveedores.
-await import('../src/seed.js');
+await ejecutarSeed();

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import { Alert, Button, FormField } from '../components/ui/index.js';
+import { EMAIL_REGEX, PASSWORD_MAX, PASSWORD_MIN } from '../constants.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Register() {
   const { registrar, isAuthenticated } = useAuth();
@@ -45,10 +44,10 @@ export default function Register() {
 
     if (!password) {
       errores.password = 'La contraseña es obligatoria';
-    } else if (password.length < 8) {
-      errores.password = 'La contraseña debe tener al menos 8 caracteres';
-    } else if (password.length > 72) {
-      errores.password = 'La contraseña no puede exceder 72 caracteres';
+    } else if (password.length < PASSWORD_MIN) {
+      errores.password = `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres`;
+    } else if (password.length > PASSWORD_MAX) {
+      errores.password = `La contraseña no puede exceder ${PASSWORD_MAX} caracteres`;
     } else if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
       errores.password = 'La contraseña debe incluir al menos una letra y un número';
     }
@@ -133,7 +132,7 @@ export default function Register() {
             <FormField
               label="Contraseña"
               error={fieldErrors.password}
-              hint="Mínimo 8 caracteres, con letra y número"
+              hint={`Mínimo ${PASSWORD_MIN} caracteres, con letra y número`}
             >
               {(props) => (
                 <input

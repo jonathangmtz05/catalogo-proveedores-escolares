@@ -2,6 +2,7 @@
   "name": "catalogo-proveedores-escolares",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Catálogo de Proveedores Escolares de la Comarca Lagunera (MERN)",
   "license": "MIT",
   "engines": {
